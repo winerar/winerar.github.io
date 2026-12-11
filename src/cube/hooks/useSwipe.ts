@@ -1,3 +1,4 @@
+import { SWIPE } from "../motion"
 import type { RefObject } from "preact"
 import { useEffect } from "preact/hooks"
 import type { Direction } from "../nav"
@@ -52,8 +53,8 @@ export function useSwipe(
 			const dx = t.clientX - g.x0
 			const dy = t.clientY - g.y0
 			if (!g.mode) {
-				if (Math.hypot(dx, dy) < 10) return
-				if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+				if (Math.hypot(dx, dy) < SWIPE.slop) return
+				if (Math.abs(dx) > Math.abs(dy) * SWIPE.sideways) {
 					g.axis = "y"
 				} else {
 					const body = g.body
@@ -78,7 +79,7 @@ export function useSwipe(
 				current = begin(dir)
 			}
 			g.p = current
-				? clamp(Math.abs(d) / (g.axis === "y" ? b.w : b.h), 0, 0.98)
+				? clamp(Math.abs(d) / (g.axis === "y" ? b.w : b.h), 0, SWIPE.maxShare)
 				: 0
 			paint(current ? dir : null, g.p)
 		}
@@ -92,8 +93,10 @@ export function useSwipe(
 				return
 			}
 			const speed = done.p / Math.max(1, performance.now() - done.t0) // share of a turn per ms
-			const arrive = done.p > 0.25 || (done.p > 0.05 && speed > 0.0015)
-			play(current, done.p, arrive ? 1 : 0, 0.8)
+			const arrive =
+				done.p > SWIPE.arriveAt ||
+				(done.p > SWIPE.flickAt && speed > SWIPE.flickSpeed)
+			play(current, done.p, arrive ? 1 : 0, SWIPE.release)
 			current = null
 		}
 

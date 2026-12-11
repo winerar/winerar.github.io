@@ -1,3 +1,4 @@
+import { TURN } from "./motion"
 import type { FunctionComponent } from "preact"
 import Face from "./Face"
 import { useArrowKeys } from "./hooks/useArrowKeys"
@@ -36,7 +37,9 @@ const Cube = ({ pages, html }: CubeProps) => {
 		<main
 			className={turn ? "stage is-turning" : "stage"}
 			style={
-				box ? { perspective: `${Math.max(box.w, box.h) * 2}px` } : undefined
+				box
+					? { perspective: `${Math.max(box.w, box.h) * TURN.perspective}px` }
+					: undefined
 			}
 		>
 			<div className="cube" ref={cubeRef}>

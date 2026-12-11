@@ -3,10 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "preact/hooks"
 import { countView } from "../../lib/analytics"
 import { prefersReducedMotion } from "../../lib/motion"
 import { Direction, FaceId, Position, at, isFace, route, step } from "../nav"
+import { TURN } from "../motion"
 import { Box, ease, poseAt } from "../pose"
-
-/** One full turn, in ms. */
-const DURATION = 1100
 
 export interface Turn {
 	from: Position
@@ -73,7 +71,7 @@ export function useTurns(boxRef: RefObject<Box | null>) {
 			new Promise<void>((resolve) => {
 				const duration = prefersReducedMotion()
 					? 1
-					: DURATION * speed * Math.max(0.35, Math.abs(p1 - p0))
+					: TURN.duration * speed * Math.max(TURN.minShare, Math.abs(p1 - p0))
 				const start = performance.now()
 				busy.current = true
 				const frame = (now: number) => {
@@ -108,7 +106,7 @@ export function useTurns(boxRef: RefObject<Box | null>) {
 				const n = path.length
 				const duration = prefersReducedMotion()
 					? 1
-					: DURATION * (n > 1 ? 0.6 * n : 1)
+					: TURN.duration * (n > 1 ? TURN.legShare * n : 1)
 				const start = performance.now()
 				busy.current = true
 				let i = 0
