@@ -4,4 +4,6 @@ export const site = {
 	weight: "40 KB",
 	/** The JavaScript alone, gzipped. */
 	js: "9 KB",
+	/** The cv, next to index.html (scripts/cv.mjs prints it there). */
+	cv: "Alexander-Karachevtsev-Frontend-Developer-CV.pdf",
 }

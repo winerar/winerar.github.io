@@ -3,7 +3,8 @@
 //    and the client bundle carries only the cube, not the pages;
 // 2. inlines the stylesheet: one request less before the first paint;
 // 3. cuts the latin font down to the characters the site uses, and preloads it;
-// 4. squeezes the whitespace out of <head>.
+// 4. squeezes the whitespace out of <head>;
+// 5. writes llms.txt, the content as Markdown for language models.
 import { readFile, rm, writeFile, unlink } from "node:fs/promises"
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -16,10 +17,11 @@ const hash = async (buf) =>
 		.toString("base64url")
 		.slice(0, 8)
 
-const { render } = await import(
+const { render, llms } = await import(
 	pathToFileURL(resolve(SSR, "entry-server.js")).href
 )
 const app = render()
+await writeFile(`${DIST}/llms.txt`, llms())
 let html = await readFile(`${DIST}/index.html`, "utf8")
 html = html.replace('<div id="root"></div>', `<div id="root">${app}</div>`)
 

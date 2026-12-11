@@ -1,3 +1,4 @@
+import { site } from "../constants"
 import { contactLinks } from "../lib/contacts"
 import Arrow from "../ui/atoms/Arrow"
 import Button from "../ui/atoms/Button"
@@ -13,7 +14,7 @@ const rows = contactLinks
 const Contact = () => (
 	<Page title="contact">
 		<Spec wide rows={rows} />
-		<Button href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf" download>
+		<Button href={`./${site.cv}`} download>
 			download cv <Arrow dir="down" />
 		</Button>
 	</Page>
