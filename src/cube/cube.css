@@ -115,31 +115,29 @@ button {
 	scrollbar-color: var(--fg) transparent;
 }
 
-/* ---------- edges: click a side of the page to turn the cube ---------- */
+/* ---------- edges: each face carries its own click zones, so the whole screen turns ---------- */
 .edge {
-	position: fixed;
-	z-index: 2;
+	position: absolute;
+	z-index: 1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-size: var(--step--1);
-	text-transform: lowercase;
+	letter-spacing: 0.08em;
+	white-space: nowrap;
+	touch-action: manipulation;
 }
-.edge-top,
-.edge-bottom {
-	left: 0;
-	right: 0;
+.edge-up,
+.edge-down {
+	left: var(--edge);
+	right: var(--edge);
 	height: var(--edge);
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
 }
-.edge-top {
+.edge-up {
 	top: 0;
-	border-bottom: var(--line);
 }
-.edge-bottom {
+.edge-down {
 	bottom: 0;
-	border-top: var(--line);
 }
 .edge-left,
 .edge-right {
@@ -150,81 +148,62 @@ button {
 }
 .edge-left {
 	left: 0;
-	border-right: var(--line);
 	transform: rotate(180deg);
 }
 .edge-right {
 	right: 0;
-	border-left: var(--line);
 }
-.edge-btn {
-	height: 100%;
-	padding: 0 24px;
-	letter-spacing: 0.08em;
+.edge-label {
+	padding: 4px 8px;
 	border: 1px solid transparent;
-	white-space: nowrap;
 }
-.edge-left.edge-btn,
-.edge-right.edge-btn {
-	padding: 24px 0;
-	width: var(--edge);
+.edge:hover .edge-label {
+	border-color: var(--fg);
 }
-.edge-btn:hover {
+.edge:active .edge-label {
+	border-style: dashed;
+}
+.edge:focus-visible {
+	outline: none;
+}
+.edge:focus-visible .edge-label {
 	outline: var(--line);
-	outline-offset: -6px;
-}
-.edge-btn:active {
-	outline-style: dashed;
+	outline-offset: 2px;
 }
 .corner {
+	position: absolute;
+	z-index: 2;
+	height: var(--edge);
 	display: flex;
 	align-items: center;
-	gap: 12px;
-	padding: 0 16px;
-	min-width: 0;
+	font-size: var(--step--1);
+	letter-spacing: 0.08em;
 	white-space: nowrap;
-	overflow: hidden;
+	pointer-events: none;
+}
+.corner-tl,
+.corner-bl {
+	left: 16px;
 }
 .corner-tr,
 .corner-br {
-	justify-content: flex-end;
+	right: 16px;
+}
+.corner-tl,
+.corner-tr {
+	top: 0;
+}
+.corner-bl,
+.corner-br {
+	bottom: 0;
+}
+button.corner {
+	pointer-events: auto;
 }
 .text-btn {
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
-}
-.brand,
-.counter,
-.keys {
-	letter-spacing: 0.08em;
-}
-
-/* mini cube: a live map of the orientation */
-.mini {
-	width: 22px;
-	height: 22px;
-	perspective: 120px;
-	position: relative;
-	flex: none;
-}
-.mini-cube {
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	transform-style: preserve-3d;
-}
-.mini-face {
-	position: absolute;
-	width: 22px;
-	height: 22px;
-	left: -11px;
-	top: -11px;
-	border: var(--line);
-	font-size: 9px;
-	line-height: 20px;
-	text-align: center;
-	backface-visibility: hidden;
 }
 
 /* ---------- page content ---------- */
@@ -456,7 +435,7 @@ small {
 		--edge: 36px;
 	}
 	.face-body {
-		padding: 16px 12px;
+		padding: 8px 4px 24px;
 	}
 	.rows li {
 		grid-template-columns: 1fr;
@@ -465,9 +444,9 @@ small {
 	.spec-row {
 		grid-template-columns: 90px 1fr;
 	}
-	.corner-tr .counter,
-	.brand,
-	.keys {
+	.corner-tr,
+	.corner-tl,
+	.hint {
 		display: none;
 	}
 }

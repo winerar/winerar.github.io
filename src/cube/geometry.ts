@@ -189,3 +189,18 @@ export function cubeTransform(m: Mat3, z: number) {
 		.map(c)
 		.join(",")})`
 }
+
+/** Screen-space turn applied on top of `m`: around the vertical axis for left/right, horizontal for up/down. */
+export function turnBy(m: Mat3, axis: "x" | "y", deg: number): Mat3 {
+	const a = (deg * Math.PI) / 180
+	const c = Math.cos(a)
+	const s = Math.sin(a)
+	const r: Mat3 =
+		axis === "y" ? [c, 0, s, 0, 1, 0, -s, 0, c] : [1, 0, 0, 0, c, -s, 0, s, c]
+	const out: Mat3 = []
+	for (let i = 0; i < 3; i++)
+		for (let j = 0; j < 3; j++)
+			out[i * 3 + j] =
+				r[i * 3] * m[j] + r[i * 3 + 1] * m[3 + j] + r[i * 3 + 2] * m[6 + j]
+	return out
+}

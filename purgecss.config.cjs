@@ -4,7 +4,7 @@ module.exports = {
 	css: ["./dist/assets/css/*.css"],
 	output: "./dist/assets/css/",
 	safelist: {
-		standard: [/active/, "navbar-collapse", /collapse/, "collapsing", /show/],
+		standard: [/active/, "navbar-collapse", /collapse/, "collapsing", /show/, /^edge-/, /^corner-/],
 		deep: [/^dropdown/, /^modal/, /^carousel/, /collapse/, /navbar/],
 	},
 }

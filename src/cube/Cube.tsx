@@ -13,6 +13,7 @@ import {
 	quatFromMat,
 	rotationFor,
 	slerp,
+	turnBy,
 } from "./geometry"
 import { FACES } from "./faces"
 import "./cube.css"
@@ -21,11 +22,32 @@ const DURATION = 1100
 
 const ease = (t: number) =>
 	t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 
 const isFace = (s: string): s is FaceId => FACE_IDS.includes(s as FaceId)
 const faceFromHash = (): FaceId => {
 	const h = window.location.hash.replace(/^#\/?/, "")
 	return isFace(h) ? h : "home"
+}
+
+interface Swipe {
+	x0: number
+	y0: number
+	t0: number
+	mode: null | "turn" | "scroll"
+	axis: "x" | "y"
+	body: HTMLElement | null
+	rot: Mat3
+	z: number
+	p: number
+	target: FaceId
+}
+
+const ARROWS: Record<Direction, string> = {
+	up: "↑",
+	down: "↓",
+	left: "←",
+	right: "→",
 }
 
 const Cube: React.FC = () => {
@@ -35,7 +57,6 @@ const Cube: React.FC = () => {
 	const [inverted, setInverted] = useState(false)
 
 	const cubeRef = useRef<HTMLDivElement>(null)
-	const miniRef = useRef<HTMLDivElement>(null)
 	const state = useRef({
 		face: "home" as FaceId,
 		rot: rotationFor("home"),
@@ -43,14 +64,17 @@ const Cube: React.FC = () => {
 		queued: null as FaceId | null,
 	})
 	const boxRef = useRef<Box | null>(null)
+	const swipe = useRef<Swipe | null>(null)
 
 	const paint = useCallback((rot: Mat3, z: number) => {
 		if (cubeRef.current) cubeRef.current.style.transform = cubeTransform(rot, z)
-		if (miniRef.current) miniRef.current.style.transform = cubeTransform(rot, 0)
 	}, [])
 
-	const turnTo = useCallback(
-		(target: FaceId) => {
+	const pullOf = (b: Box) => Math.max(b.w, b.h) * 1.15
+
+	/** Animate from a given pose (default: resting on the current face) to `target`. */
+	const animate = useCallback(
+		(target: FaceId, from?: { rot: Mat3; z: number; p: number }) => {
 			const s = state.current
 			const b = boxRef.current
 			if (!b) return
@@ -58,40 +82,45 @@ const Cube: React.FC = () => {
 				s.queued = target
 				return
 			}
-			if (target === s.face) return
-			const from = s.face
-			const q0 = quatFromMat(s.rot)
+			if (target === s.face && !from) return
+			const rot0 = from?.rot ?? s.rot
+			const z0 = from?.z ?? faceSize(s.face, b).depth
+			const p0 = from?.p ?? 0
+			const q0 = quatFromMat(rot0)
 			const q1 = quatFromMat(rotationFor(target))
-			const d0 = faceSize(from, b).depth
 			const d1 = faceSize(target, b).depth
-			const pull = Math.max(b.w, b.h) * 1.15
+			const pull = pullOf(b) * (1 - p0)
 			const reduce = window.matchMedia(
 				"(prefers-reduced-motion: reduce)",
 			).matches
-			const duration = reduce ? 1 : DURATION
+			const duration = reduce ? 1 : DURATION * (from ? 0.7 : 1)
 			s.busy = true
 			setSpinning(true)
 			setFace(target)
-			if (window.location.hash !== `#${target}`) {
+			if (window.location.hash !== `#${target}`)
 				window.history.pushState(null, "", `#${target}`)
-			}
 			const start = performance.now()
 			const frame = (now: number) => {
 				const t = Math.min(1, (now - start) / duration)
 				const k = ease(t)
-				const rot = t < 1 ? matFromQuat(slerp(q0, q1, k)) : rotationFor(target)
-				// the cube backs away mid-turn so it is seen whole, then returns flush
-				const z = d0 + (d1 - d0) * k + pull * Math.sin(Math.PI * ease(t))
-				paint(rot, t < 1 ? z : d1)
-				if (t < 1) return requestAnimationFrame(frame)
+				if (t < 1) {
+					// the cube backs away mid-turn so it is seen whole, then returns flush
+					paint(
+						matFromQuat(slerp(q0, q1, k)),
+						z0 + (d1 - z0) * k + pull * Math.sin(Math.PI * k),
+					)
+					requestAnimationFrame(frame)
+					return
+				}
 				s.rot = rotationFor(target)
 				s.face = target
+				paint(s.rot, d1)
 				s.busy = false
 				setSpinning(false)
 				if (s.queued) {
 					const next = s.queued
 					s.queued = null
-					turnTo(next)
+					animate(next)
 				}
 			}
 			requestAnimationFrame(frame)
@@ -101,8 +130,8 @@ const Cube: React.FC = () => {
 
 	const go = useCallback(
 		(dir: Direction) =>
-			turnTo(neighbour(state.current.queued ?? state.current.face, dir)),
-		[turnTo],
+			animate(neighbour(state.current.queued ?? state.current.face, dir)),
+		[animate],
 	)
 
 	// viewport size, initial face from the hash
@@ -119,7 +148,7 @@ const Cube: React.FC = () => {
 		setFace(initial)
 		measure()
 		window.addEventListener("resize", measure)
-		const onHash = () => turnTo(faceFromHash())
+		const onHash = () => animate(faceFromHash())
 		window.addEventListener("hashchange", onHash)
 		window.addEventListener("popstate", onHash)
 		return () => {
@@ -127,7 +156,7 @@ const Cube: React.FC = () => {
 			window.removeEventListener("hashchange", onHash)
 			window.removeEventListener("popstate", onHash)
 		}
-	}, [paint, turnTo])
+	}, [paint, animate])
 
 	// arrow keys rotate the cube
 	useEffect(() => {
@@ -140,8 +169,12 @@ const Cube: React.FC = () => {
 		const onKey = (e: KeyboardEvent) => {
 			const dir = keys[e.key]
 			if (!dir || e.altKey || e.ctrlKey || e.metaKey) return
-			const el = e.target as HTMLElement
-			if (el.closest("input, textarea, select, [contenteditable]")) return
+			if (
+				(e.target as HTMLElement).closest(
+					"input, textarea, select, [contenteditable]",
+				)
+			)
+				return
 			e.preventDefault()
 			go(dir)
 		}
@@ -149,17 +182,100 @@ const Cube: React.FC = () => {
 		return () => window.removeEventListener("keydown", onKey)
 	}, [go])
 
+	// swipes: the cube follows the finger, then finishes the turn or springs back
+	useEffect(() => {
+		const onStart = (e: TouchEvent) => {
+			const s = state.current
+			if (s.busy || e.touches.length !== 1 || !boxRef.current) {
+				swipe.current = null
+				return
+			}
+			const t = e.touches[0]
+			swipe.current = {
+				x0: t.clientX,
+				y0: t.clientY,
+				t0: performance.now(),
+				mode: null,
+				axis: "y",
+				body: (e.target as HTMLElement).closest(".face-body"),
+				rot: s.rot,
+				z: faceSize(s.face, boxRef.current).depth,
+				p: 0,
+				target: s.face,
+			}
+		}
+		const onMove = (e: TouchEvent) => {
+			const sw = swipe.current
+			const b = boxRef.current
+			if (!sw || !b || sw.mode === "scroll") return
+			const t = e.touches[0]
+			const dx = t.clientX - sw.x0
+			const dy = t.clientY - sw.y0
+			if (!sw.mode) {
+				if (Math.hypot(dx, dy) < 10) return
+				if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+					sw.mode = "turn"
+					sw.axis = "y"
+				} else {
+					// vertical swipes turn the cube only once the page is scrolled to its end
+					const body = sw.body
+					const atTop = !body || body.scrollTop <= 0
+					const atBottom =
+						!body || body.scrollTop + body.clientHeight >= body.scrollHeight - 1
+					if ((dy > 0 && atTop) || (dy < 0 && atBottom)) {
+						sw.mode = "turn"
+						sw.axis = "x"
+					} else {
+						sw.mode = "scroll"
+						return
+					}
+				}
+				setSpinning(true)
+			}
+			if (e.cancelable) e.preventDefault()
+			const s = state.current
+			const span = sw.axis === "y" ? b.w : b.h
+			const d = sw.axis === "y" ? dx : dy
+			const dir: Direction =
+				sw.axis === "y" ? (dx < 0 ? "right" : "left") : dy < 0 ? "down" : "up"
+			sw.target = neighbour(s.face, dir)
+			sw.p = clamp(Math.abs(d) / span, 0, 0.98)
+			const deg = Math.sign(d) * sw.p * 90 * (sw.axis === "y" ? 1 : -1)
+			sw.rot = turnBy(s.rot, sw.axis, deg)
+			const d0 = faceSize(s.face, b).depth
+			const d1 = faceSize(sw.target, b).depth
+			sw.z = d0 + (d1 - d0) * sw.p + pullOf(b) * 0.6 * Math.sin(Math.PI * sw.p)
+			paint(sw.rot, sw.z)
+		}
+		const onEnd = () => {
+			const sw = swipe.current
+			swipe.current = null
+			if (!sw || sw.mode !== "turn") return
+			const s = state.current
+			const speed = sw.p / Math.max(1, performance.now() - sw.t0) // share of a turn per ms
+			const finish = sw.p > 0.25 || (sw.p > 0.05 && speed > 0.0015)
+			if (finish) animate(sw.target, { rot: sw.rot, z: sw.z, p: sw.p })
+			else animate(s.face, { rot: sw.rot, z: sw.z, p: 1 - sw.p })
+		}
+		window.addEventListener("touchstart", onStart, { passive: true })
+		window.addEventListener("touchmove", onMove, { passive: false })
+		window.addEventListener("touchend", onEnd)
+		window.addEventListener("touchcancel", onEnd)
+		return () => {
+			window.removeEventListener("touchstart", onStart)
+			window.removeEventListener("touchmove", onMove)
+			window.removeEventListener("touchend", onEnd)
+			window.removeEventListener("touchcancel", onEnd)
+		}
+	}, [animate, paint])
+
 	useEffect(() => {
 		document.documentElement.classList.toggle("inverted", inverted)
 	}, [inverted])
 
-	// once the layout is known, re-apply the resting transform
 	useEffect(() => {
 		if (box) paint(state.current.rot, faceSize(state.current.face, box).depth)
 	}, [box, paint])
-
-	const index = FACE_IDS.indexOf(face) + 1
-	const label = (dir: Direction) => FACES[neighbour(face, dir)].title
 
 	return (
 		<div
@@ -170,11 +286,28 @@ const Cube: React.FC = () => {
 		>
 			<div className="cube" ref={cubeRef}>
 				{box &&
-					FACE_IDS.map((id) => {
+					FACE_IDS.map((id, i) => {
 						const size = faceSize(id, box)
 						const visible = Math.min(size.height, box.h)
 						const Content = FACES[id].Component
 						const active = id === face
+						const edge = (dir: Direction) => {
+							const title = FACES[neighbour(id, dir)].title
+							return (
+								<button
+									type="button"
+									className={`edge edge-${dir}`}
+									onClick={() => go(dir)}
+									aria-label={`Turn to ${title}`}
+								>
+									<span className="edge-label">
+										{dir === "right"
+											? `${title} ${ARROWS[dir]}`
+											: `${ARROWS[dir]} ${title}`}
+									</span>
+								</button>
+							)
+						}
 						return (
 							<section
 								key={id}
@@ -195,83 +328,31 @@ const Cube: React.FC = () => {
 									style={{ height: visible, top: (size.height - visible) / 2 }}
 								>
 									<div className="face-body">
-										<Content go={turnTo} />
+										<Content go={animate} />
 									</div>
+									{edge("up")}
+									{edge("left")}
+									{edge("right")}
+									{edge("down")}
+									<span className="corner corner-tl">a.karachevtsev</span>
+									<span className="corner corner-tr">
+										[{i + 1}/6] {FACES[id].title}
+									</span>
+									<button
+										type="button"
+										className="corner corner-bl text-btn"
+										onClick={() => setInverted((v) => !v)}
+									>
+										invert
+									</button>
+									<span className="corner corner-br hint" aria-hidden="true">
+										← ↑ → ↓
+									</span>
 								</div>
 							</section>
 						)
 					})}
 			</div>
-
-			<header className="edge edge-top">
-				<div className="corner corner-tl">
-					<div className="mini" aria-hidden="true">
-						<div className="mini-cube" ref={miniRef}>
-							{FACE_IDS.map((id) => (
-								<span
-									key={id}
-									className="mini-face"
-									style={{ transform: faceTransform(id, { w: 22, h: 22 }) }}
-								>
-									{FACES[id].title[0]}
-								</span>
-							))}
-						</div>
-					</div>
-					<span className="brand">a.karachevtsev</span>
-				</div>
-				<button type="button" className="edge-btn" onClick={() => go("up")}>
-					<span aria-hidden="true">↑</span>
-					{"\u00a0"}
-					{label("up")}
-				</button>
-				<div className="corner corner-tr">
-					<span className="counter">
-						[{index}/6] {FACES[face].title}
-					</span>
-				</div>
-			</header>
-
-			<button
-				type="button"
-				className="edge edge-left edge-btn"
-				onClick={() => go("left")}
-			>
-				<span aria-hidden="true">←</span>
-				{"\u00a0"}
-				{label("left")}
-			</button>
-			<button
-				type="button"
-				className="edge edge-right edge-btn"
-				onClick={() => go("right")}
-			>
-				{label("right")}
-				{"\u00a0"}
-				<span aria-hidden="true">→</span>
-			</button>
-
-			<footer className="edge edge-bottom">
-				<div className="corner corner-bl">
-					<button
-						type="button"
-						className="text-btn"
-						onClick={() => setInverted((v) => !v)}
-					>
-						invert
-					</button>
-				</div>
-				<button type="button" className="edge-btn" onClick={() => go("down")}>
-					<span aria-hidden="true">↓</span>
-					{"\u00a0"}
-					{label("down")}
-				</button>
-				<div className="corner corner-br">
-					<span className="keys" aria-hidden="true">
-						← ↑ → ↓
-					</span>
-				</div>
-			</footer>
 		</div>
 	)
 }
