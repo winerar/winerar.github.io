@@ -1,4 +1,10 @@
-import { education, profile, services, skills } from "../../constants"
+import {
+	education,
+	languages,
+	profile,
+	services,
+	skills,
+} from "../../constants"
 
 const About = () => (
 	<div className="page">
@@ -6,6 +12,8 @@ const About = () => (
 		<p className="lead">{profile.summary}</p>
 		<p className="muted">
 			based in {profile.location}, {profile.country} · remote, utc−3
+			<br />
+			{languages.map(([l, lvl]) => `${l} ${lvl}`).join(" · ")}
 		</p>
 		<h3 className="sub">what i do</h3>
 		<div className="grid">

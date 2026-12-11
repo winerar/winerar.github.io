@@ -2,16 +2,12 @@ import {
 	contact,
 	education,
 	experience,
+	languages,
 	profile,
 	projects,
 	skills,
 } from "../constants"
 import type { CvState } from "./state"
-
-const LANGUAGES: Array<[string, string]> = [
-	["russian", "native"],
-	["english", "professional"],
-]
 
 const strip = (url: string) =>
 	url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/en\/$|\/$/, "")
@@ -60,7 +56,7 @@ const Sheet = ({ s }: { s: CvState }) => {
 					</p>
 					{on.languages && (
 						<p className="cv-muted">
-							{LANGUAGES.map(([l, lvl]) => `${l} — ${lvl}`).join(" · ")}
+							{languages.map(([l, lvl]) => `${l} — ${lvl}`).join(" · ")}
 						</p>
 					)}
 				</div>

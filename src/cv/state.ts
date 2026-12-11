@@ -41,12 +41,12 @@ export const defaults = (): CvState => ({
 		languages: true,
 	},
 	exp: experience.map((e, i) =>
-		pick(e.highlights?.length ?? 0, true, i === 0 ? [0, 1, 2, 3, 4, 5, 6] : []),
+		pick(e.highlights?.length ?? 0, true, i === 0 ? [0, 1, 2, 3, 4] : []),
 	),
 	proj: projects.map((p, i) =>
-		pick(p.highlights.length, i < 2, i === 0 ? [0, 1, 2, 4] : [0, 1]),
+		pick(p.highlights.length, i < 2, i === 0 ? [0, 1, 2, 4] : [0, 1, 2]),
 	),
-	skills: skills.map((g) => g.name !== "process"),
+	skills: skills.map(() => true),
 })
 
 const KEY = "cv-builder"
