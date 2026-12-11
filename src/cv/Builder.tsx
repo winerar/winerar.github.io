@@ -95,6 +95,8 @@ const Builder = () => {
 	}, [s])
 
 	useEffect(() => {
+		// becomes the pdf title and the default file name in the print dialog
+		document.title = "Alexander Karachevtsev — Frontend Developer CV"
 		document.fonts.ready.then(() => {
 			setOverflow(measure())
 			;(window as unknown as { __cvReady: boolean }).__cvReady = true

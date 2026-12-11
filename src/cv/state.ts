@@ -44,9 +44,9 @@ export const defaults = (): CvState => ({
 		pick(e.highlights?.length ?? 0, true, i === 0 ? [0, 1, 2, 3, 4] : []),
 	),
 	proj: projects.map((p, i) =>
-		pick(p.highlights.length, i < 2, i === 0 ? [0, 1, 2, 4] : [0, 1, 2]),
+		pick(p.highlights.length, i < 3, i === 0 ? [0, 1, 2] : [0]),
 	),
-	skills: skills.map(() => true),
+	skills: skills.map((g) => g.name !== "process"),
 })
 
 const KEY = "cv-builder"

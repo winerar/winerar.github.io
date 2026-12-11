@@ -8,25 +8,18 @@ export const projects: Array<IProject> = [
 		description:
 			"Family budget for Android: many currencies, fully offline, synced between phones, zero server cost.",
 		highlights: [
-			"Offline-first sync: Room as source of truth, pending queue, last-write-wins, tombstones, hybrid logical clock.",
-			"Firestore and Firebase Auth over REST from Kotlin Multiplatform code, without the Firebase SDK.",
-			"Exact money: minor units in the original currency, converted at the transaction date rate, 3 rate sources.",
-			"Own PDF receipt parser and QR receipt scanning with CameraX and ZXing.",
-			"28 Gradle modules, ~166k lines of Kotlin, ~3,500 tests: screenshot, accessibility, Firestore rules.",
-			"17 GitHub Actions workflows: weekly releases, R8 build checked on an emulator, signed APKs, self-update. Built with Claude Code agents.",
+			"Offline-first sync between phones: last-write-wins, tombstones, hybrid logical clock.",
+			"Firestore and Firebase Auth over REST from Kotlin Multiplatform, without the Firebase SDK.",
+			"28 modules, ~166k lines of Kotlin, ~3,500 tests, CI with weekly releases. Built with Claude Code agents.",
 		],
 		stack: [
 			"Kotlin",
 			"Jetpack Compose",
-			"Material 3",
 			"Kotlin Multiplatform",
 			"Room",
 			"Hilt",
 			"Coroutines / Flow",
-			"WorkManager",
-			"Firebase REST",
-			"Robolectric",
-			"Roborazzi",
+			"Firebase",
 			"GitHub Actions",
 		],
 		links: [
@@ -64,6 +57,16 @@ export const projects: Array<IProject> = [
 			{ label: "monisto.app", href: "https://monisto.app" },
 			{ label: "repo", href: "https://github.com/winerar/monisto-site" },
 		],
+	},
+	{
+		name: "ekaterinazhuk.ru",
+		kind: "website",
+		years: "2026",
+		description:
+			"Website for a clinical psychologist: services, prices and contact options.",
+		highlights: [],
+		stack: ["Next.js", "TypeScript", "Tailwind"],
+		links: [{ label: "ekaterinazhuk.ru", href: "https://ekaterinazhuk.ru" }],
 	},
 	{
 		name: "this cube",

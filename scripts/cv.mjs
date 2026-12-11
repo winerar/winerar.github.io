@@ -4,7 +4,7 @@ import { createRequire } from "node:module"
 import { writeFileSync } from "node:fs"
 import { createServer } from "vite"
 
-const OUT = "src/assets/cv/alexander-karachevtsev-cv.pdf"
+const OUT = "src/assets/cv/Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
 
 const require = createRequire(import.meta.url)
 let chromium

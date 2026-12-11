@@ -10,11 +10,13 @@ const Projects = () => (
 				</p>
 				<h3>{p.name}</h3>
 				<p>{p.description}</p>
-				<ul className="dash">
-					{p.highlights.map((h) => (
-						<li key={h}>{h}</li>
-					))}
-				</ul>
+				{p.highlights.length > 0 && (
+					<ul className="dash">
+						{p.highlights.map((h) => (
+							<li key={h}>{h}</li>
+						))}
+					</ul>
+				)}
 				<ul className="tags">
 					{p.stack.map((s) => (
 						<li key={s}>{s}</li>
