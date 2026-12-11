@@ -44,7 +44,7 @@ export const defaults = (): CvState => ({
 		pick(e.highlights?.length ?? 0, true, i === 0 ? [0, 1, 2, 3, 4] : []),
 	),
 	proj: projects.map((p, i) =>
-		pick(p.highlights.length, i < 3, i === 0 ? [0, 1, 2] : [0]),
+		pick(p.highlights.length, i < 3, i === 0 ? [0, 1, 2] : i === 2 ? [0] : []),
 	),
 	skills: skills.map((g) => g.name !== "process"),
 })
