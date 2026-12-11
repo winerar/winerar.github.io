@@ -35,6 +35,8 @@ body,
 	color: var(--fg);
 	font-family: var(--font);
 	font-size: var(--step-0);
+	/* all text is lowercase */
+	text-transform: lowercase;
 	line-height: 1.6;
 }
 
@@ -53,6 +55,7 @@ a:hover {
 }
 button {
 	font: inherit;
+	text-transform: inherit;
 	color: inherit;
 	background: none;
 	border: 0;
@@ -84,28 +87,20 @@ button {
 	top: 0;
 	border: var(--line);
 	visibility: hidden;
-	transform-style: preserve-3d;
-}
-.face.is-active,
-.is-spinning .face {
-	visibility: visible;
-}
-/* at rest only the front face is drawn; mid-turn the whole wireframe shows */
-.face:not(.is-active) {
-	border-color: transparent;
-}
-.is-spinning .face {
-	border-color: var(--fg);
-}
-.face-view {
-	position: absolute;
-	left: 0;
-	right: 0;
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
 }
+.face.is-shown {
+	visibility: visible;
+}
+.shell-face {
+	position: absolute;
+	left: 0;
+	top: 0;
+	border: var(--line);
+}
 .face-body {
-	/* scroll area sits between the edge strips, so text never runs under them */
+	/* scroll area sits between the edge zones, so text never runs under them */
 	position: absolute;
 	inset: var(--edge);
 	overflow: auto;

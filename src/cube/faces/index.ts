@@ -1,4 +1,4 @@
-import { FaceId } from "../geometry"
+import { FaceId } from "../nav"
 import Home from "./Home"
 import About from "./About"
 import Experience from "./Experience"

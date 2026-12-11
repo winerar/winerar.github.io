@@ -1,5 +1,5 @@
 import { experience, profile } from "../../constants"
-import { FACE_IDS } from "../geometry"
+import { FACE_IDS } from "../nav"
 import type { FaceProps } from "."
 
 const Home: React.FC<FaceProps> = ({ go }) => {
