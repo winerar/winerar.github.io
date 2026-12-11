@@ -9,7 +9,10 @@ import "./Job.css"
 /** One job: when, role @ company, where, what was done, with what. */
 const Job = ({ job }: { job: IExperience }) => (
 	<>
-		<Label>{period(job)}</Label>
+		<Label>
+			{period(job)}
+			{job.employment && ` · ${job.employment}`}
+		</Label>
 		<h3 className="job-title">
 			{job.position} @{" "}
 			{job.website ? (

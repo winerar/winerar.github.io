@@ -1,0 +1,4 @@
+/* Words in a line, "a · b · c"; each item stays whole, lines break only at the dots. */
+.inline-list > span {
+	white-space: nowrap;
+}

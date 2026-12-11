@@ -2,7 +2,7 @@ import { ISkillGroup } from "../types"
 
 export const skills: Array<ISkillGroup> = [
 	{
-		name: "core",
+		name: "Core",
 		items: [
 			"TypeScript",
 			"JavaScript (ES2022+)",
@@ -13,7 +13,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "ui",
+		name: "UI",
 		items: [
 			"MUI 7 (X Date Pickers, X Tree View)",
 			"Emotion (styled, sx)",
@@ -26,7 +26,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "state & data",
+		name: "State & data",
 		items: [
 			"TanStack Query",
 			"MobX",
@@ -42,7 +42,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "build & quality",
+		name: "Build & quality",
 		items: [
 			"Vite",
 			"Webpack",
@@ -54,7 +54,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "qa automation",
+		name: "QA automation",
 		items: [
 			"Java",
 			"Selenium 4",
@@ -67,7 +67,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "tools & ai",
+		name: "Tools & AI",
 		items: [
 			"Node.js",
 			"VS Code Extension API",
@@ -78,7 +78,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "mobile",
+		name: "Mobile",
 		items: [
 			"Kotlin",
 			"Jetpack Compose",
@@ -90,7 +90,7 @@ export const skills: Array<ISkillGroup> = [
 		],
 	},
 	{
-		name: "process",
+		name: "Process",
 		items: [
 			"Git",
 			"GitHub Enterprise",

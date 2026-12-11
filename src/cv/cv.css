@@ -1,10 +1,13 @@
-/* CV builder: the light theme of the cube. White, black 1px lines, JetBrains Mono, lowercase, square corners. */
+/* CV builder: the light theme of the cube. White, black 1px lines, square corners.
+   The sheet is set in Inter for reading, with JetBrains Mono for the name, the section
+   headings, contacts and dates; only the name and the headings stay lowercase. */
 :root {
 	--fg: #000;
 	--bg: #fff;
 	--desk: #fff;
 	--line: 1px solid var(--fg);
 	--font: "JetBrains Mono", ui-monospace, monospace;
+	--text: "Inter Variable", "Inter", system-ui, sans-serif;
 	color-scheme: light;
 }
 *,
@@ -19,7 +22,6 @@ body {
 	background: var(--bg);
 	color: var(--fg);
 	font-family: var(--font);
-	text-transform: lowercase;
 	-webkit-font-smoothing: antialiased;
 }
 a {
@@ -53,6 +55,7 @@ dd {
 	gap: 16px;
 	font-size: 12px;
 	line-height: 1.45;
+	text-transform: lowercase;
 }
 .panel h1 {
 	font-size: 20px;
@@ -179,7 +182,19 @@ code {
 	padding: 11mm 12mm;
 	border: var(--line);
 	font-size: var(--cv-font);
-	line-height: 1.34;
+	line-height: 1.4;
+	font-family: var(--text);
+}
+/* the cube's voice: mono and lowercase for the name and headings, mono for contacts and dates */
+.cv-head h1,
+.cv-section h2 {
+	font-family: var(--font);
+	text-transform: lowercase;
+}
+.cv-contacts,
+.cv-item-head > span {
+	font-family: var(--font);
+	font-size: 0.92em;
 }
 .page-end {
 	position: absolute;

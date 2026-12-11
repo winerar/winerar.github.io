@@ -11,6 +11,7 @@ import { bareUrl, dotted, period, years } from "../lib/format"
 import type { CvState } from "./state"
 import Section from "./components/Section"
 import DashList from "./components/DashList"
+import InlineList from "../ui/molecules/InlineList"
 
 /** The cv prints full addresses: it is read on paper too. */
 const CONTACTS = ["email", "site", "github", "telegram", "linkedin"].map(
@@ -28,10 +29,10 @@ const Sheet = ({ s }: { s: CvState }) => {
 				<div>
 					<h1>{profile.fullName}</h1>
 					<p className="cv-role">
-						{profile.grade} {profile.specialization} · react / typescript
+						{profile.grade} {profile.specialization} · React / TypeScript
 					</p>
 					<p className="cv-muted">
-						{profile.location}, {profile.country} · remote, utc−3
+						{profile.location}, {profile.country} · Remote, UTC−3
 					</p>
 					{on.languages && (
 						<p className="cv-muted">
@@ -57,7 +58,9 @@ const Sheet = ({ s }: { s: CvState }) => {
 							s.skills[i] ? (
 								<div key={g.name}>
 									<dt>{g.name}</dt>
-									<dd>{dotted(g.items)}</dd>
+									<dd>
+										<InlineList items={g.items} />
+									</dd>
 								</div>
 							) : null,
 						)}
@@ -76,6 +79,9 @@ const Sheet = ({ s }: { s: CvState }) => {
 								<div className="cv-item-head">
 									<h3>
 										{e.position} @ {e.organization}
+										{e.employment && (
+											<span className="cv-muted"> · {e.employment}</span>
+										)}
 									</h3>
 									<span className="cv-muted">
 										{e.city} · {period(e)}
@@ -83,6 +89,11 @@ const Sheet = ({ s }: { s: CvState }) => {
 								</div>
 								<p>{e.description}</p>
 								<DashList items={hl} />
+								{hl.length > 0 && e.stack && (
+									<p className="cv-stack">
+										<InlineList items={e.stack} />
+									</p>
+								)}
 							</div>
 						)
 					})}
@@ -109,7 +120,9 @@ const Sheet = ({ s }: { s: CvState }) => {
 								</div>
 								<p>{p.description}</p>
 								<DashList items={hl} />
-								<p className="cv-stack">{dotted(p.stack)}</p>
+								<p className="cv-stack">
+									<InlineList items={p.stack} />
+								</p>
 							</div>
 						)
 					})}

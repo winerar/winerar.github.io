@@ -7,13 +7,13 @@ interface Span {
 	yearTo?: number
 }
 
-/** "aug 2024 — now", "mar 2024 — aug 2024". */
+/** "Aug 2024 — present", "Mar 2024 — Aug 2024". */
 export const period = (s: Span) =>
-	`${s.monthFrom ?? ""} ${s.yearFrom} — ${s.yearTo ? `${s.monthTo ?? ""} ${s.yearTo}` : "now"}`.trim()
+	`${s.monthFrom ?? ""} ${s.yearFrom} — ${s.yearTo ? `${s.monthTo ?? ""} ${s.yearTo}` : "present"}`.trim()
 
 /** "2010–2016". */
 export const years = (s: { yearFrom: number; yearTo?: number }) =>
-	`${s.yearFrom}–${s.yearTo ?? "now"}`
+	`${s.yearFrom}–${s.yearTo ?? "present"}`
 
 /** A url as people read it: no scheme, no www, no trailing slash. */
 export const bareUrl = (url: string) =>

@@ -5,18 +5,18 @@ export const experience: Array<IExperience> = [
 		position: "Frontend Developer",
 		organization: "Graebert GmbH",
 		description:
-			"Frontend for the ARES CAD products: the cloud platform ARES Kudo and the CAD editor.",
+			"A CAD software company. Frontend for its ARES products: the cloud CAD platform ARES Kudo and the ARES CAD editor.",
 		city: "Berlin",
 		country: "Germany",
 		yearFrom: 2024,
 		monthFrom: Months.Aug,
 		website: "https://www.graebert.com/",
 		highlights: [
-			"Moved the main screens of ARES Kudo to a new design system with themes and mobile layouts.",
-			"Built key components of the CAD editor ribbon in React and MUI.",
-			"Built AI features: connecting Kudo to AI clients over MCP.",
-			"Made UI autotests stable and fast.",
-			"Built tools for the team and AI agents that automate the task cycle from Jira to release.",
+			"Moved the main screens of ARES Kudo to a new design system: light and dark themes, mobile layouts, MUI 7 and Emotion.",
+			"Built key components of the ARES CAD editor ribbon in React and MUI.",
+			"Built AI features: connected ARES Kudo to AI clients over MCP.",
+			"Made the Java/Selenium UI autotests stable and fast: Page Object, parallel runs, reports in Allure and Xray.",
+			"Built developer tools for the team and AI agents (VS Code extension, Claude Code hooks, MCP) that automate the task cycle from Jira to release.",
 		],
 		stack: [
 			"React 19",
@@ -74,6 +74,7 @@ export const experience: Array<IExperience> = [
 		yearTo: 2024,
 		monthTo: Months.Jun,
 		website: "https://martspec.com",
+		employment: "part-time",
 		highlights: [
 			"Responsive React + TypeScript pages for the company's apps.",
 			"Support and new sections for a year, Webpack build.",
@@ -83,6 +84,7 @@ export const experience: Array<IExperience> = [
 	{
 		position: "Frontend Developer",
 		organization: "Freelance",
+		employment: "part-time",
 		description:
 			"Sites and landing pages for clients, from React + Redux + TypeScript apps to plain HTML and CSS.",
 		city: "Yerevan",

@@ -3,8 +3,8 @@ import { IProject } from "../types"
 export const projects: Array<IProject> = [
 	{
 		name: "Monisto",
-		kind: "android app",
-		years: "2026 — now",
+		kind: "Android app",
+		years: "2026 — present",
 		description:
 			"Family budget for Android: many currencies, works offline, syncs the family. No own servers, no store.",
 		highlights: [
@@ -34,7 +34,7 @@ export const projects: Array<IProject> = [
 	},
 	{
 		name: "monisto.app",
-		kind: "product site",
+		kind: "Product site",
 		years: "2026",
 		description:
 			"Site for the Monisto app: features, screens, install guide, FAQ and legal pages in 3 languages.",
@@ -62,7 +62,7 @@ export const projects: Array<IProject> = [
 	},
 	{
 		name: "ekaterinazhuk.ru",
-		kind: "website",
+		kind: "Website",
 		years: "2026",
 		description:
 			"Website for a clinical psychologist: services and prices, a blog, psychological tests and an admin panel.",
@@ -85,13 +85,13 @@ export const projects: Array<IProject> = [
 	},
 	{
 		name: "this cube",
-		kind: "portfolio",
+		kind: "Portfolio",
 		years: "2026",
 		description:
 			"This site: every page is a face of a cube that turns with clicks, arrow keys or swipes. Two colors, 1px lines, one font.",
 		highlights: [
 			"Faces are sized to the screen, so every page is full-screen on any device. Turns are rendered with CSS 3D.",
-			"Prerendered HTML, ~13 KB of gzipped JS, 5 requests, cookie-free analytics.",
+			"Prerendered HTML with inlined CSS: about 40 KB on first load with the font, 9 KB of gzipped JS, cookie-free analytics.",
 			"The CV is built from the same data and printed to a one-page PDF.",
 		],
 		stack: ["Preact", "TypeScript", "Vite", "CSS 3D", "Lightning CSS"],
