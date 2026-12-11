@@ -34,11 +34,11 @@ export function useTurns(boxRef: RefObject<Box | null>) {
 
 	/** Poses the cube at progress p of a turn; null puts it back at rest. */
 	const paint = useCallback(
-		(d: Direction | null, p: number) => {
+		(d: Direction | null, p: number, away = p) => {
 			const el = cubeRef.current
 			const b = boxRef.current
 			if (!el || !b) return
-			el.style.transform = d ? poseAt(d, b, p) : ""
+			el.style.transform = d ? poseAt(d, b, p, away) : ""
 		},
 		[boxRef],
 	)
@@ -50,14 +50,16 @@ export function useTurns(boxRef: RefObject<Box | null>) {
 		return t
 	}, [])
 
+	/** Ends a turn. `passing` is a face on the way to another: no address or view for it. */
 	const finish = useCallback(
-		(t: Turn, arrived: boolean) => {
+		(t: Turn, arrived: boolean, passing = false) => {
 			paint(null, 0)
 			setTurn(null)
 			busy.current = false
 			if (!arrived) return
 			posRef.current = t.to
 			setPos(t.to)
+			if (passing) return
 			if (window.location.hash !== `#${t.to.face}`)
 				window.history.pushState(null, "", `#${t.to.face}`)
 			countView(t.to.face)
@@ -95,14 +97,40 @@ export function useTurns(boxRef: RefObject<Box | null>) {
 		[begin, play],
 	)
 
-	/** Turns to a face by the shortest way, quicker when it takes two turns. */
+	/** Turns to a face by the shortest way. Two turns play as one move: it
+	 * speeds up through the face in between and only slows down on arrival. */
 	const goTo = useCallback(
-		async (face: FaceId) => {
-			if (busy.current) return
-			const path = route(posRef.current, face)
-			for (const d of path) await turnTo(d, path.length > 1 ? 0.6 : 1)
-		},
-		[turnTo],
+		(face: FaceId) =>
+			new Promise<void>((resolve) => {
+				if (busy.current) return resolve()
+				const path = route(posRef.current, face)
+				if (!path.length) return resolve()
+				const n = path.length
+				const duration = prefersReducedMotion()
+					? 1
+					: DURATION * (n > 1 ? 0.6 * n : 1)
+				const start = performance.now()
+				busy.current = true
+				let i = 0
+				let t = begin(path[0])
+				const frame = (now: number) => {
+					const k = ease(Math.min(1, (now - start) / duration))
+					// which turn of the move this frame falls in, and how far into it
+					const at = Math.min(Math.floor(k * n), n - 1)
+					if (at > i) {
+						finish(t, true, true)
+						busy.current = true
+						i = at
+						t = begin(path[i])
+					}
+					paint(t.dir, k * n - i, k)
+					if (k < 1) return void requestAnimationFrame(frame)
+					finish(t, true)
+					resolve()
+				}
+				requestAnimationFrame(frame)
+			}),
+		[begin, paint, finish],
 	)
 
 	// start on the face in the address; back and forward turn to theirs

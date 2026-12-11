@@ -34,10 +34,12 @@ export const frontTransform = (d: Direction, b: Box) =>
  * goes, the smaller the face, and the more its thin lines break into steps. */
 const PULL = 0.35
 
-/** Cube pose at progress p (0 → 1) of a turn. */
-export function poseAt(d: Direction, b: Box, p: number) {
+/** Cube pose at progress p (0 → 1) of a turn. `away` is how far along the
+ * whole move the cube is, for the pull-back: in a two-turn move the cube backs
+ * away once over both turns instead of bobbing at the face in between. */
+export function poseAt(d: Direction, b: Box, p: number, away = p) {
 	const depth = depthOf(d, b)
-	const pull = Math.max(b.w, b.h) * PULL * Math.sin(Math.PI * p)
+	const pull = Math.max(b.w, b.h) * PULL * Math.sin(Math.PI * away)
 	const angle = 90 * p * (d === "right" || d === "up" ? -1 : 1)
 	const axis = isHorizontal(d) ? "Y" : "X"
 	return `translateZ(${-depth / 2 - pull}px) rotate${axis}(${angle}deg)`
