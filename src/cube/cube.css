@@ -77,35 +77,17 @@ button {
 	transform-style: preserve-3d;
 }
 .face {
+	/* opaque, so a turning face hides whatever is behind it: only the two visible faces show */
 	position: absolute;
 	inset: 0;
 	border: var(--line);
+	background: var(--bg);
 	visibility: hidden;
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
 }
 .face.is-shown {
 	visibility: visible;
-}
-.shell {
-	position: absolute;
-	inset: 0;
-	transform-style: preserve-3d;
-	pointer-events: none;
-}
-.shell-face {
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	border: var(--line);
-}
-.shell-face.depth {
-	border-left: 0;
-	border-right: 0;
-}
-/* while turning the shell draws the outline, so the faces drop their own frame */
-.is-turning .face {
-	border-color: transparent;
 }
 .face-body {
 	/* scroll area sits between the edge zones, so text never runs under them */

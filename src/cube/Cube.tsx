@@ -64,27 +64,6 @@ function poseAt(d: Direction, b: Box, p: number) {
 	return `translateZ(${-depth / 2 - pull}px) rotate${axis}(${angle}deg)`
 }
 
-/** Outline of the whole box, drawn while it turns. */
-/**
- * The wireframe of the box during a turn. Each of the 12 edges is drawn once:
- * front and back draw their four sides, left and right draw only the edges that
- * run in depth. Overlapping lines would add up to a thick bright seam.
- */
-function shellFaces(d: Direction, b: Box) {
-	const D = depthOf(d, b)
-	return [
-		{ w: b.w, h: b.h, c: "", t: `translateZ(${D / 2}px)` },
-		{ w: b.w, h: b.h, c: "", t: `rotateY(180deg) translateZ(${D / 2}px)` },
-		{ w: D, h: b.h, c: " depth", t: `rotateY(90deg) translateZ(${b.w / 2}px)` },
-		{
-			w: D,
-			h: b.h,
-			c: " depth",
-			t: `rotateY(-90deg) translateZ(${b.w / 2}px)`,
-		},
-	]
-}
-
 const positionFromHash = (): Position => {
 	const h = window.location.hash.replace(/^#\/?/, "")
 	return at(isFace(h) ? h : "home")
@@ -331,24 +310,7 @@ const Cube = () => {
 				box ? { perspective: `${Math.max(box.w, box.h) * 2}px` } : undefined
 			}
 		>
-			<div className={turn ? "cube is-turning" : "cube"} ref={cubeRef}>
-				{box && turn && (
-					<div className="shell" aria-hidden="true">
-						{shellFaces(turn.dir, box).map((s, i) => (
-							<span
-								key={i}
-								className={"shell-face" + s.c}
-								style={{
-									width: `${s.w}px`,
-									height: `${s.h}px`,
-									marginLeft: `${-s.w / 2}px`,
-									marginTop: `${-s.h / 2}px`,
-									transform: s.t,
-								}}
-							/>
-						))}
-					</div>
-				)}
+			<div className="cube" ref={cubeRef}>
 				{FACE_IDS.map((id, i) => {
 					const role = roleOf(id)
 					const here: Position =
