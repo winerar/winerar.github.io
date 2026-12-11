@@ -1,32 +1,23 @@
 import { hydrate, render } from "preact"
 import App from "./App"
-import fontLatin from "./assets/fonts/jetbrains-mono-latin-wght-normal.woff2?url"
+import { FACE_IDS } from "./cube/nav"
 
-if (typeof window !== "undefined") {
-	const root = document.getElementById("root")!
-	// the page is prerendered at build time; in dev it starts empty
-	if (root.firstElementChild) hydrate(<App />, root)
-	else render(<App />, root)
-}
+// The pages arrive as prerendered HTML, so their components stay out of this
+// bundle; their styles still have to ship with it.
+import.meta.glob("./ui/**/*.css", { eager: true })
 
-/** Build-time prerender: static HTML, so the first face shows before any JS runs. */
-export async function prerender() {
-	const { renderToString } = await import("preact-render-to-string")
-	return {
-		html: renderToString(<App />),
-		head: {
-			elements: new Set([
-				{
-					type: "link",
-					props: {
-						rel: "preload",
-						href: `./assets/${fontLatin.split("/").pop()}`,
-						as: "font",
-						type: "font/woff2",
-						crossorigin: "",
-					},
-				},
-			]),
-		},
-	}
+const root = document.getElementById("root")!
+
+if (root.firstElementChild) {
+	// built site: keep each face's markup as it is and bring the cube to life around it
+	const html = Object.fromEntries(
+		FACE_IDS.map((id) => [
+			id,
+			root.querySelector(`#${id} > .face-body`)?.innerHTML ?? "",
+		]),
+	) as Record<(typeof FACE_IDS)[number], string>
+	hydrate(<App html={html} />, root)
+} else if (import.meta.env.DEV) {
+	// dev server: nothing is prerendered, so render the pages themselves
+	import("./pages").then(({ PAGES }) => render(<App pages={PAGES} />, root))
 }

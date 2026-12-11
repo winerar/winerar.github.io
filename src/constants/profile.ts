@@ -7,6 +7,7 @@ export const profile: Profile = {
 		return `${this.firstName} ${this.lastName}`
 	},
 	specialization: "frontend developer",
+	grade: "middle+",
 	location: "Buenos Aires",
 	country: "Argentina",
 	summary:

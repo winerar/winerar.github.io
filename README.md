@@ -9,10 +9,12 @@ whole screen turns to the next one.
 ## Stack
 
 - Vite + TypeScript, components in React-style JSX running on **Preact** (~4 KB runtime).
-- Prerendered to static HTML at build time (`@preact/preset-vite`), so the first face
-  shows before any JS runs.
-- Plain CSS, minified with Lightning CSS. One variable JetBrains Mono font, latin and
-  cyrillic subsets only.
+- Every face is prerendered to static HTML at build time from a separate SSR build
+  (`scripts/prerender.mjs`). The client bundle carries only the cube and reuses the
+  prerendered markup, so the pages' data and components never ship as JS.
+- Plain CSS, minified with Lightning CSS and inlined into the page. One variable
+  JetBrains Mono font, cut at build time to the characters and weights the site uses.
+- About 40 KB on first load, gzipped: HTML with CSS, JS and the font.
 - No animation library: the cube turns with `requestAnimationFrame` and CSS 3D transforms.
 - Analytics: GoatCounter, only when `VITE_GOATCOUNTER_CODE` is set in `.env`.
 
@@ -26,7 +28,13 @@ npm run deploy   # build and publish dist/ to GitHub Pages
 npm run cv       # print the cv to public/Alexander-Karachevtsev-Frontend-Developer-CV.pdf (needs playwright)
 ```
 
-Content lives in `src/constants`; the cube is in `src/cube`.
+## Structure
+
+- `src/constants`: the content. `src/lib`: pure helpers shared by the site and the cv.
+- `src/styles`: design tokens (every size comes from `tokens.css`) and the global line effects.
+- `src/ui`: atoms, molecules, organisms and templates, each with its css next to it.
+- `src/pages`: the six faces, composed from `ui` only.
+- `src/cube`: the cube: faces, edges, turn geometry and hooks for turns, keys and swipes.
 
 ## CV
 

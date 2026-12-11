@@ -8,6 +8,6 @@
 }
 .title::before {
 	content: "/";
-	font-weight: 300;
+	font-weight: 400;
 	margin-right: 0.2em; /* a glyph-relative gap, shared with the display mark */
 }

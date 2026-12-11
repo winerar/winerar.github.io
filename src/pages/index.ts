@@ -7,13 +7,9 @@ import Projects from "./Projects"
 import Notes from "./Notes"
 import Contact from "./Contact"
 
-export interface FaceProps {
-	/** Turns the cube to another face by the shortest way. */
-	go: (face: FaceId) => void
-}
-
-/** The page drawn on each face of the cube. */
-export const PAGES: Record<FaceId, FunctionComponent<FaceProps>> = {
+/** The page drawn on each face of the cube. Static: links to other faces
+ * are plain #hash links, which the cube turns to (cube/Face.tsx). */
+export const PAGES: Record<FaceId, FunctionComponent> = {
 	home: Home,
 	about: About,
 	experience: Experience,

@@ -1,6 +1,6 @@
 import "./styles/index.css"
-import Cube from "./cube/Cube"
+import Cube, { type CubeProps } from "./cube/Cube"
 
-const App = () => <Cube />
+const App = (props: CubeProps) => <Cube {...props} />
 
 export default App

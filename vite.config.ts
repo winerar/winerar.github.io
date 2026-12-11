@@ -84,7 +84,8 @@ export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd())
 	return {
 		plugins: [
-			preact({ prerender: { enabled: true, renderTarget: "#root" } }),
+			// pages are prerendered by scripts/prerender.mjs from an ssr build
+			preact(),
 			goatcounter(env.VITE_GOATCOUNTER_CODE ?? ""),
 			jsonLd(),
 		],
@@ -95,6 +96,8 @@ export default defineConfig(({ mode }) => {
 			// the site relies on @property and :is(); no need for prefixed fallbacks
 			cssTarget: ["chrome111", "edge111", "firefox128", "safari16.4"],
 			assetsInlineLimit: 0,
+			// every browser that runs this site supports modulepreload
+			modulePreload: { polyfill: false },
 		},
 	}
 })

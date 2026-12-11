@@ -3,6 +3,8 @@ export type Profile = {
 	lastName: string
 	fullName: string
 	specialization: string
+	/** Seniority, shown before the role: "middle+". */
+	grade: string
 	location: string
 	country: string
 	summary: string

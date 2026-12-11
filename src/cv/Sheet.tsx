@@ -28,7 +28,7 @@ const Sheet = ({ s }: { s: CvState }) => {
 				<div>
 					<h1>{profile.fullName}</h1>
 					<p className="cv-role">
-						{profile.specialization} · react / typescript
+						{profile.grade} {profile.specialization} · react / typescript
 					</p>
 					<p className="cv-muted">
 						{profile.location}, {profile.country} · remote, utc−3

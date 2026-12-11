@@ -1,5 +1,4 @@
 import { contactLinks } from "../lib/contacts"
-import { lightUp } from "../lib/prism"
 import Arrow from "../ui/atoms/Arrow"
 import Button from "../ui/atoms/Button"
 import Link from "../ui/atoms/Link"
@@ -16,8 +15,7 @@ const Contact = () => (
 		<Spec wide rows={rows} />
 		<Button
 			href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
-			download="Alexander Karachevtsev — Frontend Developer CV.pdf"
-			onClick={lightUp}
+			download
 		>
 			download cv <Arrow dir="down" />
 		</Button>

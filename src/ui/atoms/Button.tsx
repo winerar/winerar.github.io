@@ -3,19 +3,14 @@ import "./Button.css"
 
 interface Props {
 	href: string
-	download?: string
-	onClick?: () => void
+	/** Save the file instead of opening it; it keeps its own name. */
+	download?: boolean
 	children: ComponentChildren
 }
 
 /** A boxed link for the main action on a page. */
-const Button = ({ href, download, onClick, children }: Props) => (
-	<a
-		className="button framed"
-		href={href}
-		download={download}
-		onClick={onClick}
-	>
+const Button = ({ href, download, children }: Props) => (
+	<a className="button framed" href={href} download={download}>
 		{children}
 	</a>
 )

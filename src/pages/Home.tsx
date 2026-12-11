@@ -6,13 +6,14 @@ import Spec from "../ui/molecules/Spec"
 import Display from "../ui/organisms/Display"
 import IndexNav from "../ui/organisms/IndexNav"
 import Page from "../ui/templates/Page"
-import type { FaceProps } from "."
 
 const now = experience[0]
 
-const Home = ({ go }: FaceProps) => (
+const Home = () => (
 	<Page centred>
-		<Label>{profile.specialization}</Label>
+		<Label>
+			{profile.grade} {profile.specialization}
+		</Label>
 		<Display lines={[profile.firstName, profile.lastName]} />
 		<Spec
 			rows={[
@@ -30,7 +31,6 @@ const Home = ({ go }: FaceProps) => (
 			label="Pages"
 			items={FACE_IDS.filter((f) => f !== "home")}
 			start={2}
-			onSelect={go}
 		/>
 	</Page>
 )

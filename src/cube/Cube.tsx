@@ -1,4 +1,4 @@
-import { PAGES } from "../pages"
+import type { FunctionComponent } from "preact"
 import Face from "./Face"
 import { useArrowKeys } from "./hooks/useArrowKeys"
 import { useFaceTitle } from "./hooks/useFaceTitle"
@@ -9,8 +9,15 @@ import { FACE_IDS, FaceId, Position, at } from "./nav"
 import { frontTransform, sideTransform } from "./pose"
 import "./Cube.css"
 
+export interface CubeProps {
+	/** Page components, for prerendering and the dev server … */
+	pages?: Record<FaceId, FunctionComponent>
+	/** … or each face's prerendered HTML, which the built site reuses as is. */
+	html?: Record<FaceId, string>
+}
+
 /** The site: six pages on the faces of a cube that turns by edges, arrow keys and swipes. */
-const Cube = () => {
+const Cube = ({ pages, html }: CubeProps) => {
 	const [box, boxRef] = useViewport()
 	const { pos, turn, cubeRef, turnTo, goTo, drag } = useTurns(boxRef)
 	useArrowKeys(turnTo)
@@ -49,7 +56,7 @@ const Cube = () => {
 								? sideTransform(turn.dir, box)
 								: frontTransform(turn.dir, box)
 							: undefined
-					const Page = PAGES[id]
+					const Page = pages?.[id]
 					return (
 						<Face
 							key={id}
@@ -59,8 +66,10 @@ const Cube = () => {
 							passive={role !== "front" || !!turn}
 							transform={transform}
 							onTurn={turnTo}
+							onGo={goTo}
+							html={Page ? undefined : html?.[id]}
 						>
-							<Page go={goTo} />
+							{Page && <Page />}
 						</Face>
 					)
 				})}
