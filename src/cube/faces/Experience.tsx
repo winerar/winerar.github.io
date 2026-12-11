@@ -1,6 +1,6 @@
 import { experience } from "../../constants"
 
-const Experience: React.FC = () => (
+const Experience = () => (
 	<div className="page">
 		<h2 className="title">experience</h2>
 		<ol className="timeline">

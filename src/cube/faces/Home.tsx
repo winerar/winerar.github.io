@@ -2,7 +2,7 @@ import { experience, profile } from "../../constants"
 import { FACE_IDS } from "../nav"
 import type { FaceProps } from "."
 
-const Home: React.FC<FaceProps> = ({ go }) => {
+const Home = ({ go }: FaceProps) => {
 	const now = experience[0]
 	return (
 		<div className="home">

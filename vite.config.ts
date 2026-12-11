@@ -1,28 +1,46 @@
-import { defineConfig } from "vite"
-import react from "@vitejs/plugin-react"
-import svgr from "vite-plugin-svgr"
+import { defineConfig, loadEnv, Plugin } from "vite"
+import preact from "@preact/preset-vite"
 
-// https://vitejs.dev/config/
-export default defineConfig({
-	plugins: [react(), svgr()],
-	base: "./",
-	build: {
-		cssCodeSplit: false,
-		rollupOptions: {
-			output: {
-				chunkFileNames: "assets/js/[name]-[hash].js",
-				entryFileNames: "assets/js/[name]-[hash].js",
-				assetFileNames: "assets/[ext]/[name].[ext]",
-				manualChunks: (id: string) => {
-					if (id.indexOf("node_modules") !== -1) {
-						return id
-							.toString()
-							.split("node_modules/")[1]
-							.split("/")[0]
-							.toString()
-					}
-				},
-			},
+/** Adds the GoatCounter script when VITE_GOATCOUNTER_CODE is set (see .env). */
+function goatcounter(code: string): Plugin {
+	return {
+		name: "goatcounter",
+		transformIndexHtml: () =>
+			code
+				? [
+						{
+							tag: "script",
+							// count the face in the hash too, so each page shows up separately
+							children:
+								"window.goatcounter={path:function(p){return p+location.hash}}",
+							injectTo: "head",
+						},
+						{
+							tag: "script",
+							attrs: {
+								async: true,
+								src: "https://gc.zgo.at/count.js",
+								"data-goatcounter": `https://${code}.goatcounter.com/count`,
+							},
+							injectTo: "body",
+						},
+					]
+				: [],
+	}
+}
+
+export default defineConfig(({ mode }) => {
+	const env = loadEnv(mode, process.cwd())
+	return {
+		plugins: [
+			preact({ prerender: { enabled: true, renderTarget: "#root" } }),
+			goatcounter(env.VITE_GOATCOUNTER_CODE ?? ""),
+		],
+		base: "./",
+		css: { transformer: "lightningcss" },
+		build: {
+			cssMinify: "lightningcss",
+			assetsInlineLimit: 0,
 		},
-	},
+	}
 })

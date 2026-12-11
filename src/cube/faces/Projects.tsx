@@ -1,6 +1,6 @@
 import { projects } from "../../constants"
 
-const Projects: React.FC = () => (
+const Projects = () => (
 	<div className="page">
 		<h2 className="title">projects</h2>
 		<div className="grid">

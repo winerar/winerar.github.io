@@ -1,29 +1,28 @@
-# My Portfolio Website
+# winerar.github.io
 
-## Technical Specifications
+Portfolio of Alexander Karachevtsev, built as a cube: every page is a face, and the
+whole screen turns to the next one.
 
-**I:** *"I need a minimalistic, well-designed website with smooth animations."*.
-
-I provided:
-
-- Imagination
-- Inspiration
-- A multitude of YouTube videos
+- Turn with the arrow keys, by clicking an edge of the screen, or by swiping on a phone.
+- Two colours, 1px lines, no fills, square corners, JetBrains Mono, all lowercase.
 
 ## Stack
 
-- React
-- React Router
-- TypeScript
-- CSS
-- Bootstrap
+- Vite + TypeScript, components in React-style JSX running on **Preact** (~4 KB runtime).
+- Prerendered to static HTML at build time (`@preact/preset-vite`), so the first face
+  shows before any JS runs.
+- Plain CSS, minified with Lightning CSS. One variable JetBrains Mono font, latin and
+  cyrillic subsets only.
+- No animation library: the cube turns with `requestAnimationFrame` and CSS 3D transforms.
+- Analytics: GoatCounter, only when `VITE_GOATCOUNTER_CODE` is set in `.env`.
 
-## Result
+## Scripts
 
-What I've done:
+```sh
+npm install
+npm run dev      # dev server
+npm run build    # type-check, build and prerender to dist/
+npm run deploy   # build and publish dist/ to GitHub Pages
+```
 
-- integrated and configured Bootstrap
-- coded components
-- created CSS styles for some elements.
-
-You can view the result [here](https://winerar.github.io/portfolio/).
+Content lives in `src/constants`; the cube is in `src/cube`.

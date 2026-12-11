@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "preact/hooks"
 import {
 	Direction,
 	FACE_IDS,
@@ -10,6 +10,7 @@ import {
 	step,
 } from "./nav"
 import { FACES } from "./faces"
+import { countView } from "./analytics"
 import "./cube.css"
 
 const DURATION = 1100
@@ -91,7 +92,7 @@ interface Swipe {
 	p: number
 }
 
-const Cube: React.FC = () => {
+const Cube = () => {
 	const [box, setBox] = useState<Box | null>(null)
 	const [pos, setPos] = useState<Position>(at("home"))
 	const [turn, setTurn] = useState<Turn | null>(null)
@@ -128,6 +129,7 @@ const Cube: React.FC = () => {
 			setPos(t.to)
 			if (window.location.hash !== `#${t.to.face}`)
 				window.history.pushState(null, "", `#${t.to.face}`)
+			countView(t.to.face)
 		},
 		[paint],
 	)
@@ -319,7 +321,7 @@ const Cube: React.FC = () => {
 
 	return (
 		<div
-			className={`stage${turn ? " is-turning" : ""}${box ? " is-ready" : ""}`}
+			className={`stage${turn ? " is-turning" : ""}`}
 			style={
 				box ? { perspective: `${Math.max(box.w, box.h) * 2}px` } : undefined
 			}
@@ -332,90 +334,82 @@ const Cube: React.FC = () => {
 								key={i}
 								className="shell-face"
 								style={{
-									width: s.w,
-									height: s.h,
-									marginLeft: -s.w / 2,
-									marginTop: -s.h / 2,
+									width: `${s.w}px`,
+									height: `${s.h}px`,
+									marginLeft: `${-s.w / 2}px`,
+									marginTop: `${-s.h / 2}px`,
 									transform: s.t,
 								}}
 							/>
 						))}
 					</div>
 				)}
-				{box &&
-					FACE_IDS.map((id, i) => {
-						const role = roleOf(id)
-						const here: Position =
-							turn && role === "side"
-								? turn.to
-								: role
-									? turn
-										? turn.from
-										: pos
-									: at(id)
-						const Content = FACES[id].Component
-						const transform = !role
+				{FACE_IDS.map((id, i) => {
+					const role = roleOf(id)
+					const here: Position =
+						turn && role === "side"
+							? turn.to
+							: role
+								? turn
+									? turn.from
+									: pos
+								: at(id)
+					const Content = FACES[id].Component
+					const transform =
+						!role || !turn || !box
 							? undefined
-							: role === "side" && turn
+							: role === "side"
 								? sideTransform(turn.dir, box)
-								: turn
-									? `translateZ(${depthOf(turn.dir, box) / 2}px)`
-									: "none"
-						return (
-							<section
-								key={id}
-								id={id}
-								className={`face${role ? " is-shown" : ""}`}
-								aria-hidden={role !== "front" || !!turn}
-								inert={role !== "front" || turn ? true : undefined}
-								style={{
-									width: box.w,
-									height: box.h,
-									marginLeft: -box.w / 2,
-									marginTop: -box.h / 2,
-									transform,
-								}}
+								: `translateZ(${depthOf(turn.dir, box) / 2}px)`
+					return (
+						<section
+							key={id}
+							id={id}
+							className={`face${role ? " is-shown" : ""}`}
+							aria-hidden={role !== "front" || !!turn}
+							inert={role !== "front" || turn ? true : undefined}
+							style={transform ? { transform } : undefined}
+						>
+							<div className="face-body">
+								<Content go={goTo} />
+							</div>
+							{DIRS.map((dir) => {
+								const next = step(here, dir)
+								if (!next) return null
+								const title = FACES[next.face].title
+								return (
+									<button
+										key={dir}
+										type="button"
+										className={`edge edge-${dir}`}
+										onClick={() => turnTo(dir)}
+										aria-label={`turn to ${title}`}
+									>
+										<span className="edge-label">
+											{dir === "right"
+												? `${title} ${ARROWS[dir]}`
+												: `${ARROWS[dir]} ${title}`}
+										</span>
+									</button>
+								)
+							})}
+							<span className="corner corner-tl">a.karachevtsev</span>
+							<span className="corner corner-tr">
+								[{i + 1}/6] {FACES[id].title}
+							</span>
+							<button
+								type="button"
+								className="corner corner-bl text-btn"
+								onClick={() => setInverted((v) => !v)}
 							>
-								<div className="face-body">
-									<Content go={goTo} />
-								</div>
-								{DIRS.map((dir) => {
-									const next = step(here, dir)
-									if (!next) return null
-									const title = FACES[next.face].title
-									return (
-										<button
-											key={dir}
-											type="button"
-											className={`edge edge-${dir}`}
-											onClick={() => turnTo(dir)}
-											aria-label={`turn to ${title}`}
-										>
-											<span className="edge-label">
-												{dir === "right"
-													? `${title} ${ARROWS[dir]}`
-													: `${ARROWS[dir]} ${title}`}
-											</span>
-										</button>
-									)
-								})}
-								<span className="corner corner-tl">a.karachevtsev</span>
-								<span className="corner corner-tr">
-									[{i + 1}/6] {FACES[id].title}
-								</span>
-								<button
-									type="button"
-									className="corner corner-bl text-btn"
-									onClick={() => setInverted((v) => !v)}
-								>
-									invert
-								</button>
-								<span className="corner corner-br hint" aria-hidden="true">
-									← ↑ → ↓
-								</span>
-							</section>
-						)
-					})}
+								invert
+							</button>
+							<span className="corner corner-br hint" aria-hidden="true">
+								← ↑ → ↓
+							</span>
+						</section>
+					)
+				})}
 			</div>
 		</div>
 	)

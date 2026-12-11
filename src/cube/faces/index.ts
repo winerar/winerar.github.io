@@ -1,3 +1,4 @@
+import type { FunctionComponent } from "preact"
 import { FaceId } from "../nav"
 import Home from "./Home"
 import About from "./About"
@@ -12,7 +13,7 @@ export interface FaceProps {
 
 export const FACES: Record<
 	FaceId,
-	{ title: string; Component: React.FC<FaceProps> }
+	{ title: string; Component: FunctionComponent<FaceProps> }
 > = {
 	home: { title: "home", Component: Home },
 	about: { title: "about", Component: About },

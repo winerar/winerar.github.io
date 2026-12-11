@@ -1,7 +1,7 @@
 import { contact } from "../../constants"
 import cv from "../../assets/cv/Alexander Karachevtsev CV 2024.pdf"
 
-const Contact: React.FC = () => {
+const Contact = () => {
 	const rows: Array<[string, string, string]> = [
 		["email", contact.email, `mailto:${contact.email}`],
 		["phone", contact.phone, `tel:${contact.phone}`],

@@ -1,6 +1,6 @@
 import { posts, reviews } from "../../constants"
 
-const Notes: React.FC = () => (
+const Notes = () => (
 	<div className="page">
 		<h2 className="title">notes</h2>
 		<h3 className="sub">writing</h3>

@@ -1,5 +1,4 @@
 import { Profile } from "../types"
-import avatar from "../assets/images/DSC_0326.webp"
 
 export const profile: Profile = {
 	firstName: "Alexander",
@@ -9,5 +8,4 @@ export const profile: Profile = {
 	},
 	specialization: "frontend developer",
 	location: "Yerevan",
-	avatar,
 }

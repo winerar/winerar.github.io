@@ -4,5 +4,4 @@ export type Profile = {
 	fullName: string
 	specialization: string
 	location: string
-	avatar: string
 }

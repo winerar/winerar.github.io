@@ -1,7 +1,6 @@
 export * from "./profile"
 export * from "./contact"
 export * from "./projects"
-export * from "./navLinks"
 export * from "./services"
 export * from "./education"
 export * from "./experience"

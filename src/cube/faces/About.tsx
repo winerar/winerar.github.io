@@ -1,6 +1,6 @@
 import { education, profile, services } from "../../constants"
 
-const About: React.FC = () => (
+const About = () => (
 	<div className="page">
 		<h2 className="title">about</h2>
 		<p className="lead">
