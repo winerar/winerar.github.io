@@ -7,7 +7,7 @@ import CardGrid from "../ui/molecules/CardGrid"
 import InlineList from "../ui/molecules/InlineList"
 import Rows from "../ui/molecules/Rows"
 import Spec from "../ui/molecules/Spec"
-import ServiceCard from "../ui/organisms/ServiceCard"
+import Card from "../ui/organisms/Card"
 import Page from "../ui/templates/Page"
 
 const About = () => (
@@ -21,7 +21,7 @@ const About = () => (
 		<Subtitle>what i do</Subtitle>
 		<CardGrid>
 			{services.map((s) => (
-				<ServiceCard key={s.name} service={s} />
+				<Card key={s.name} {...s} />
 			))}
 		</CardGrid>
 		<Subtitle>stack</Subtitle>

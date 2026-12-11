@@ -2,7 +2,7 @@ import { principles, reviews } from "../constants"
 import Subtitle from "../ui/atoms/Subtitle"
 import CardGrid from "../ui/molecules/CardGrid"
 import ReviewCard from "../ui/organisms/ReviewCard"
-import ServiceCard from "../ui/organisms/ServiceCard"
+import Card from "../ui/organisms/Card"
 import Page from "../ui/templates/Page"
 
 const Notes = () => (
@@ -10,7 +10,7 @@ const Notes = () => (
 		<Subtitle>how i work</Subtitle>
 		<CardGrid>
 			{principles.map((p) => (
-				<ServiceCard key={p.name} service={p} />
+				<Card key={p.name} {...p} />
 			))}
 		</CardGrid>
 		<Subtitle>reviews</Subtitle>

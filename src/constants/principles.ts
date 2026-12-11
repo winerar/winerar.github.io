@@ -1,7 +1,8 @@
-import { IService } from "../types"
+import { ICard } from "../types"
+import { site } from "./site"
 
 /** How I work: six principles, each with an example from real work. */
-export const principles: Array<IService> = [
+export const principles: Array<ICard> = [
 	{
 		name: "one fix, everywhere",
 		description:
@@ -19,8 +20,7 @@ export const principles: Array<IService> = [
 	},
 	{
 		name: "fast and usable by everyone",
-		description:
-			"Kilobytes and frames are part of the design. This cube loads in about 40 KB, works from the keyboard, respects reduced motion and scores 100 for accessibility.",
+		description: `Kilobytes and frames are part of the design. This cube loads in about ${site.weight}, works from the keyboard, respects reduced motion and scores 100 for accessibility.`,
 	},
 	{
 		name: "edges before release",

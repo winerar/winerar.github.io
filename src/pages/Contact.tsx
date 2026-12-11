@@ -13,10 +13,7 @@ const rows = contactLinks
 const Contact = () => (
 	<Page title="contact">
 		<Spec wide rows={rows} />
-		<Button
-			href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
-			download
-		>
+		<Button href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf" download>
 			download cv <Arrow dir="down" />
 		</Button>
 	</Page>

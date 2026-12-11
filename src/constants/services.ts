@@ -1,6 +1,6 @@
-import { IService } from "../types"
+import { ICard } from "../types"
 
-export const services: Array<IService> = [
+export const services: Array<ICard> = [
 	{
 		name: "product ui",
 		description:

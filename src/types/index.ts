@@ -1,4 +1,4 @@
-export * from "./service"
+export * from "./card"
 export * from "./profile"
 export * from "./contact"
 export * from "./project"
