@@ -5,6 +5,7 @@ import Arrow from "../ui/atoms/Arrow"
 import TextButton from "../ui/atoms/TextButton"
 import Corner from "./Corner"
 import Edge from "./Edge"
+import HomeLink from "./HomeLink"
 import {
 	DIRECTIONS,
 	Direction,
@@ -45,7 +46,8 @@ const Face = ({
 	children,
 	html,
 }: Props) => {
-	/** Page links are plain anchors: #face links turn the cube, the cv download lights the lines. */
+	/** Links are plain anchors, on the page and in the corners: #face links turn
+	 * the cube, the cv download lights the lines. */
 	const onClick = (e: MouseEvent) => {
 		const a = (e.target as Element).closest("a")
 		if (!a) return
@@ -64,22 +66,19 @@ const Face = ({
 			aria-hidden={passive}
 			inert={passive || undefined}
 			style={transform ? { transform } : undefined}
+			onClick={onClick}
 		>
 			{html === undefined ? (
-				<div className="face-body" onClick={onClick}>
-					{children}
-				</div>
+				<div className="face-body">{children}</div>
 			) : (
-				<div
-					className="face-body"
-					onClick={onClick}
-					dangerouslySetInnerHTML={{ __html: html }}
-				/>
+				<div className="face-body" dangerouslySetInnerHTML={{ __html: html }} />
 			)}
 			{DIRECTIONS.map((dir) => (
 				<Edge key={dir} dir={dir} to={neighbour(at, dir)} onTurn={onTurn} />
 			))}
-			<Corner at="tl">a.karachevtsev</Corner>
+			<Corner at="tl">
+				<HomeLink />
+			</Corner>
 			<Corner at="tr">
 				[{FACE_IDS.indexOf(id) + 1}/{FACE_IDS.length}] {id}
 			</Corner>

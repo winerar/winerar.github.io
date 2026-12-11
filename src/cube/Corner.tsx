@@ -8,7 +8,7 @@ interface Props {
 	children: ComponentChildren
 }
 
-/** A caption pinned to a corner of the face. Only bottom-left stays on phones. */
+/** A caption pinned to a corner of the face. On phones only the left ones stay. */
 const Corner = ({ at, decorative, children }: Props) => (
 	<span
 		className={`corner corner-${at}`}

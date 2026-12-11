@@ -12,9 +12,14 @@
 .face.is-shown {
 	visibility: visible;
 }
-/* while the cube turns, the two faces in motion are blurred by a hair (cube/pose.ts) */
+/* While the cube turns, each moving face is drawn once into its own GPU layer and
+   the layer is turned, not redrawn: the GPU samples it with bilinear filtering, so
+   thin lines stay smooth instead of breaking into steps, and no frame repaints.
+   The transparent outline gives the layer a soft edge (Firefox antialiases by it).
+   At rest the layers are dropped and everything is drawn sharp again. */
 .is-turning .face.is-shown {
-	filter: blur(var(--soften, 0px));
+	will-change: transform;
+	outline: 1px solid transparent;
 }
 /* the scroll area sits between the edge strips, so text never runs under them */
 .face-body {

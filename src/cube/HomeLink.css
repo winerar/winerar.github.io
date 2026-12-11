@@ -1,0 +1,13 @@
+/* The mark in the top-left corner: the way home, the size of every other icon. */
+.home-link {
+	display: inline-grid;
+	place-items: center;
+	padding: var(--s-1);
+	margin: calc(-1 * var(--s-1));
+}
+.home-mark {
+	display: block;
+	height: var(--step-0);
+	width: auto;
+	aspect-ratio: 20.5 / 30;
+}

@@ -31,7 +31,6 @@
 	bottom: 0;
 }
 @media (max-width: 640px) {
-	.corner-tl,
 	.corner-tr,
 	.corner-br {
 		display: none;
