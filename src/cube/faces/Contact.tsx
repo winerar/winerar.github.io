@@ -1,5 +1,4 @@
 import { contact } from "../../constants"
-import cv from "../../assets/cv/Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
 
 const Contact = () => {
 	const rows: Array<[string, string, string]> = [
@@ -29,7 +28,7 @@ const Contact = () => {
 			</dl>
 			<a
 				className="button"
-				href={cv}
+				href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
 				download="Alexander Karachevtsev — Frontend Developer CV.pdf"
 			>
 				download cv ↓

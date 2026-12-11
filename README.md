@@ -23,7 +23,7 @@ npm install
 npm run dev      # dev server
 npm run build    # type-check, build and prerender to dist/
 npm run deploy   # build and publish dist/ to GitHub Pages
-npm run cv       # print the cv to src/assets/cv/Alexander-Karachevtsev-Frontend-Developer-CV.pdf (needs playwright)
+npm run cv       # print the cv to public/Alexander-Karachevtsev-Frontend-Developer-CV.pdf (needs playwright)
 ```
 
 Content lives in `src/constants`; the cube is in `src/cube`.

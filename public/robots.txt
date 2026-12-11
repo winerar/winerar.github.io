@@ -1,1 +1,4 @@
+User-agent: *
+Allow: /
+
 Sitemap: https://winerar.github.io/sitemap.xml

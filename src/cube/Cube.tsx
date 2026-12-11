@@ -64,6 +64,8 @@ function poseAt(d: Direction, b: Box, p: number) {
 	return `translateZ(${-depth / 2 - pull}px) rotate${axis}(${angle}deg)`
 }
 
+const BASE_TITLE = "alexander karachevtsev | frontend developer"
+
 const positionFromHash = (): Position => {
 	const h = window.location.hash.replace(/^#\/?/, "")
 	return at(isFace(h) ? h : "home")
@@ -91,6 +93,12 @@ const Cube = () => {
 	const boxRef = useRef<Box | null>(null)
 	const busy = useRef(false)
 	const swipe = useRef<Swipe | null>(null)
+
+	// the tab title follows the face, so history and bookmarks say where they lead
+	useEffect(() => {
+		document.title =
+			pos.face === "home" ? BASE_TITLE : `${pos.face} | ${BASE_TITLE}`
+	}, [pos.face])
 
 	const paint = useCallback((d: Direction | null, p: number) => {
 		const el = cubeRef.current
@@ -304,7 +312,7 @@ const Cube = () => {
 	}
 
 	return (
-		<div
+		<main
 			className={`stage${turn ? " is-turning" : ""}`}
 			style={
 				box ? { perspective: `${Math.max(box.w, box.h) * 2}px` } : undefined
@@ -332,6 +340,7 @@ const Cube = () => {
 						<section
 							key={id}
 							id={id}
+							aria-label={FACES[id].title}
 							className={`face${role ? " is-shown" : ""}`}
 							aria-hidden={role !== "front" || !!turn}
 							inert={role !== "front" || turn ? true : undefined}
@@ -376,7 +385,7 @@ const Cube = () => {
 					)
 				})}
 			</div>
-		</div>
+		</main>
 	)
 }
 

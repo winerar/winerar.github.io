@@ -10,7 +10,8 @@
 		"preview": "vite preview",
 		"lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
 		"deploy": "npm run build && gh-pages -d dist",
-		"cv": "node scripts/cv.mjs"
+		"cv": "node scripts/cv.mjs",
+		"assets": "node scripts/assets.mjs"
 	},
 	"devDependencies": {
 		"@preact/preset-vite": "^2.10.6",
