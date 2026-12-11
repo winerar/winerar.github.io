@@ -43,9 +43,6 @@ export function poseAt(d: Direction, b: Box, p: number) {
 	return `translateZ(${-depth / 2 - pull}px) rotate${axis}(${angle}deg)`
 }
 
-/** How far the lines have faded at progress p: 0 at rest, 1 mid-turn (cube/Face.css). */
-export const fadeAt = (p: number) => Math.sin(Math.PI * p).toFixed(2)
-
 /** Ease in-out cubic: slow off the mark, slow into place. */
 export const ease = (t: number) =>
 	t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
