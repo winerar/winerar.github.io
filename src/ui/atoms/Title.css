@@ -1,0 +1,13 @@
+/* Page title, drawn as a path: "/about". */
+.title {
+	margin: 0;
+	font-size: clamp(var(--step-3), 5vw, var(--step-4));
+	font-weight: 700;
+	line-height: var(--lh-display);
+	letter-spacing: var(--track-tight);
+}
+.title::before {
+	content: "/";
+	font-weight: 300;
+	margin-right: 0.2em; /* a glyph-relative gap, shared with the display mark */
+}

@@ -13,6 +13,14 @@ export const FACE_IDS = [
 export type FaceId = (typeof FACE_IDS)[number]
 export type Direction = "left" | "right" | "up" | "down"
 
+/** Edge order on a face: tab goes up, left, right, down. */
+export const DIRECTIONS: ReadonlyArray<Direction> = [
+	"up",
+	"left",
+	"right",
+	"down",
+]
+
 /** The four pages around the cube; notes sits on top, contact underneath. */
 export const RING: FaceId[] = ["home", "about", "experience", "projects"]
 

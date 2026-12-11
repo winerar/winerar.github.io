@@ -1,0 +1,17 @@
+/* Theme switch: the new theme wipes down over the old one (see lib/theme.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+	animation: wipe var(--t-slow) var(--ease);
+}
+@keyframes wipe {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}

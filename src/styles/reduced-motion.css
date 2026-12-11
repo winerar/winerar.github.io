@@ -1,0 +1,10 @@
+/* Reduced motion: every state still changes, just at once. !important, so order does not matter. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after,
+	::view-transition-new(root) {
+		transition-duration: 0s !important;
+		animation-duration: 0s !important;
+	}
+}

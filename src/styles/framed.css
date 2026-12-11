@@ -1,0 +1,62 @@
+/* Frames: four corners appear, then grow until they close.
+   Put `.framed` on a link or button, or on an element inside one.
+   --ins moves the frame in (positive) or out (negative) from the box. */
+@property --a {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+@property --b {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+.framed {
+	position: relative;
+}
+.framed::after {
+	content: "";
+	position: absolute;
+	inset: var(--ins, 0);
+	pointer-events: none;
+	/* the ink fills the box; the mask cuts it down to the corner strokes */
+	background: var(--ink);
+	--k: calc(var(--a) * var(--s-2) + var(--b) * (50% - var(--s-2)));
+	--m: linear-gradient(#000, #000);
+	-webkit-mask: var(--corners);
+	mask: var(--corners);
+	--corners:
+		var(--m) left top / var(--k) 1px no-repeat,
+		var(--m) left top / 1px var(--k) no-repeat,
+		var(--m) right top / var(--k) 1px no-repeat,
+		var(--m) right top / 1px var(--k) no-repeat,
+		var(--m) right bottom / var(--k) 1px no-repeat,
+		var(--m) right bottom / 1px var(--k) no-repeat,
+		var(--m) left bottom / var(--k) 1px no-repeat,
+		var(--m) left bottom / 1px var(--k) no-repeat;
+	transition:
+		--b var(--t) var(--ease),
+		--a var(--t-fast) var(--ease) var(--t-fast);
+}
+.framed:is(a, button):is(:hover, :focus-visible)::after,
+:is(a, button):is(:hover, :focus-visible) > .framed::after {
+	--a: 1;
+	--b: 1;
+	transition:
+		--a var(--t-fast) var(--ease),
+		--b var(--t) var(--ease) var(--t-fast);
+}
+.framed:is(a, button):focus-visible {
+	outline-color: transparent;
+}
+/* pressed: the closed frame turns into a hatched line */
+.framed:is(a, button):active::after,
+:is(a, button):active > .framed::after {
+	background:
+		repeating-linear-gradient(
+			45deg,
+			transparent 0 var(--dash),
+			var(--bg) 0 calc(var(--dash) + var(--dash-gap))
+		),
+		var(--ink);
+}

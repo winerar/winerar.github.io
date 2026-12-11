@@ -1,0 +1,17 @@
+/* A ruled grid of numbered page links; an inner frame closes in on the hovered cell. */
+.index {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--cell-min), 1fr));
+	border-top: var(--line);
+	border-left: var(--line);
+	max-width: var(--w-content);
+}
+.index a {
+	--ins: var(--s-1);
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	padding: var(--s-3) var(--s-4);
+	border-right: var(--line);
+	border-bottom: var(--line);
+}

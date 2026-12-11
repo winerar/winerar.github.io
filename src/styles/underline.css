@@ -1,0 +1,35 @@
+/* Links: the underline runs on past both ends of the word, like a ruler line.
+   Applies to every plain link and to any `.underline` inside a link or button.
+   --u: 0 at rest, 1 on hover or focus. Nothing moves: only the line grows. */
+@property --u {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+a:not(.framed),
+.underline {
+	/* the padding is the room the line extends into; the margin gives it back so text stays put */
+	padding: 0 1ch;
+	margin: 0 -1ch;
+	background: var(--ink) center bottom / calc(100% - 2ch + var(--u) * 2ch) 1px
+		no-repeat;
+	transition: --u var(--t) var(--ease);
+}
+a:not(.framed):is(:hover, :focus-visible),
+:is(a, button):is(:hover, :focus-visible) > .underline {
+	--u: 1;
+}
+a:not(.framed):focus-visible {
+	outline-color: transparent;
+}
+/* pressed: the line breaks into dashes */
+a:not(.framed):active,
+:is(a, button):active > .underline {
+	background-image:
+		repeating-linear-gradient(
+			90deg,
+			transparent 0 var(--dash),
+			var(--bg) 0 calc(var(--dash) + var(--dash-gap))
+		),
+		var(--ink);
+}

@@ -1,0 +1,12 @@
+/* The stage is the window; the cube is the size of the screen and turns around its centre. */
+.stage {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	/* perspective is set inline from the screen size (Cube.tsx) */
+}
+.cube {
+	position: absolute;
+	inset: 0;
+	transform-style: preserve-3d;
+}

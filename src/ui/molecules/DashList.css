@@ -1,0 +1,19 @@
+/* A list with em dashes for bullets, the wrapped lines hang under the text. */
+.dash {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-2);
+	max-width: var(--measure);
+}
+.dash li {
+	position: relative;
+	padding-left: 2ch;
+}
+.dash li::before {
+	content: "—";
+	position: absolute;
+	left: 0;
+}

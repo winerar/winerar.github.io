@@ -1,0 +1,8 @@
+/* The one boxed action. On hover a second frame closes around it from outside. */
+.button {
+	--ins: calc(-1 * var(--s-2));
+	align-self: flex-start;
+	padding: var(--s-3) var(--s-4);
+	border: var(--line);
+	letter-spacing: var(--track);
+}

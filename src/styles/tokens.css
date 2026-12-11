@@ -1,0 +1,66 @@
+/* Design tokens. Every size on the site comes from this file; components
+   pick from these sets instead of inventing numbers.
+   The one breakpoint is 640px (media queries cannot read variables). */
+:root {
+	/* colour: two inks and one line */
+	--fg: #fff;
+	--bg: #000;
+	--line: 1px solid var(--fg);
+
+	/* space: a 4px grid, seven steps */
+	--s-1: 4px;
+	--s-2: 8px;
+	--s-3: 12px;
+	--s-4: 16px;
+	--s-5: 24px;
+	--s-6: 32px;
+	--s-7: 48px;
+
+	/* type: one family, seven sizes, three line heights, two trackings */
+	--font:
+		"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+	--step--1: 12px;
+	--step-0: 14px;
+	--step-1: 18px;
+	--step-2: 24px;
+	--step-3: 32px;
+	--step-4: 56px;
+	--step-5: 112px;
+	--lh: 1.6;
+	--lh-heading: 1.3;
+	--lh-display: 1;
+	--track: 0.08em;
+	--track-tight: -0.04em;
+
+	/* layout: text measure, label column, block widths, grid cells */
+	--measure: 72ch;
+	--label-col: 20ch;
+	--w-content: 800px;
+	--w-page: 960px;
+	--cell-min: 152px;
+	--card-min: 280px;
+	/* the click strips along the screen edges */
+	--edge: var(--s-7);
+
+	/* line patterns for pressed states: dash and gap */
+	--dash: 3px;
+	--dash-gap: 2px;
+
+	/* motion: one curve, three speeds. Every state change goes through these. */
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--t-fast: 140ms;
+	--t: 240ms;
+	--t-slow: 480ms;
+
+	color-scheme: dark;
+}
+:root.inverted {
+	--fg: #000;
+	--bg: #fff;
+	color-scheme: light;
+}
+@media (max-width: 640px) {
+	:root {
+		--edge: var(--s-6);
+	}
+}

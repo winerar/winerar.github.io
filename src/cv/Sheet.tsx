@@ -1,5 +1,4 @@
 import {
-	contact,
 	education,
 	experience,
 	languages,
@@ -7,38 +6,18 @@ import {
 	projects,
 	skills,
 } from "../constants"
+import { contactLinks } from "../lib/contacts"
+import { bareUrl, dotted, period, years } from "../lib/format"
 import type { CvState } from "./state"
+import Section from "./components/Section"
+import DashList from "./components/DashList"
 
-const strip = (url: string) =>
-	url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/en\/$|\/$/, "")
-
-const CONTACTS: Array<[string, string]> = [
-	[contact.email, `mailto:${contact.email}`],
-	[strip(contact.site), contact.site],
-	[strip(contact.github), contact.github],
-	[strip(contact.telegram), contact.telegram],
-	[strip(contact.linkedIn), contact.linkedIn],
-]
-
-const period = (e: {
-	monthFrom?: string
-	yearFrom: number
-	monthTo?: string
-	yearTo?: number
-}) =>
-	`${e.monthFrom ?? ""} ${e.yearFrom} — ${e.yearTo ? `${e.monthTo ?? ""} ${e.yearTo}` : "now"}`.trim()
-
-const Section = ({
-	title,
-	children,
-}: {
-	title: string
-	children: preact.ComponentChildren
-}) => (
-	<section className="cv-section">
-		<h2>/{title}</h2>
-		{children}
-	</section>
+/** The cv prints full addresses: it is read on paper too. */
+const CONTACTS = ["email", "site", "github", "telegram", "linkedin"].map(
+	(kind) => {
+		const c = contactLinks.find((l) => l.kind === kind)!
+		return [kind === "email" ? c.label : bareUrl(c.href), c.href] as const
+	},
 )
 
 const Sheet = ({ s }: { s: CvState }) => {
@@ -56,7 +35,7 @@ const Sheet = ({ s }: { s: CvState }) => {
 					</p>
 					{on.languages && (
 						<p className="cv-muted">
-							{languages.map(([l, lvl]) => `${l} — ${lvl}`).join(" · ")}
+							{dotted(languages.map(([l, lvl]) => `${l} — ${lvl}`))}
 						</p>
 					)}
 				</div>
@@ -78,7 +57,7 @@ const Sheet = ({ s }: { s: CvState }) => {
 							s.skills[i] ? (
 								<div key={g.name}>
 									<dt>{g.name}</dt>
-									<dd>{g.items.join(" · ")}</dd>
+									<dd>{dotted(g.items)}</dd>
 								</div>
 							) : null,
 						)}
@@ -103,13 +82,7 @@ const Sheet = ({ s }: { s: CvState }) => {
 									</span>
 								</div>
 								<p>{e.description}</p>
-								{hl.length > 0 && (
-									<ul className="cv-dash">
-										{hl.map((h) => (
-											<li key={h}>{h}</li>
-										))}
-									</ul>
-								)}
+								<DashList items={hl} />
 							</div>
 						)
 					})}
@@ -129,20 +102,14 @@ const Sheet = ({ s }: { s: CvState }) => {
 									</h3>
 									<span className="cv-muted">
 										{p.links
-											.map((l) => strip(l.href))
+											.map((l) => bareUrl(l.href))
 											.find((u) => !u.startsWith("github.com")) ??
-											strip(p.links[0].href)}
+											bareUrl(p.links[0].href)}
 									</span>
 								</div>
 								<p>{p.description}</p>
-								{hl.length > 0 && (
-									<ul className="cv-dash">
-										{hl.map((h) => (
-											<li key={h}>{h}</li>
-										))}
-									</ul>
-								)}
-								<p className="cv-stack">{p.stack.join(" · ")}</p>
+								<DashList items={hl} />
+								<p className="cv-stack">{dotted(p.stack)}</p>
 							</div>
 						)
 					})}
@@ -159,7 +126,7 @@ const Sheet = ({ s }: { s: CvState }) => {
 								<span className="cv-muted">· {e.organization}</span>
 							</p>
 							<span className="cv-muted">
-								{e.city} · {e.yearFrom}–{e.yearTo}
+								{e.city} · {years(e)}
 							</span>
 						</div>
 					))}

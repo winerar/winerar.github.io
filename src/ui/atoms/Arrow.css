@@ -1,0 +1,26 @@
+/* One arrow for the whole site: the font's → glyph, turned to face its way.
+   Horizontal writing even inside vertical labels, so the turn is always the same. */
+.arrow {
+	/* every arrow is the same size, whatever the text around it */
+	font-size: var(--step-0);
+	/* a square box with the glyph in its centre, so every turn sits on the same spot */
+	display: inline-grid;
+	place-items: center;
+	inline-size: 1em;
+	block-size: 1em;
+	vertical-align: -0.1em;
+	writing-mode: horizontal-tb;
+	line-height: 1;
+}
+.arrow-down {
+	rotate: 90deg;
+}
+.arrow-left {
+	rotate: 180deg;
+}
+.arrow-up {
+	rotate: -90deg;
+}
+.arrow-out {
+	rotate: -45deg;
+}

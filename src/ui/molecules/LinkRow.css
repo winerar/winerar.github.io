@@ -1,0 +1,6 @@
+/* Links in a line that wraps. */
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-2) var(--s-5);
+}

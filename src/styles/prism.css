@@ -1,0 +1,46 @@
+/* Prism: once the cv is downloaded, every line catches the light (see lib/prism.ts).
+   --p eases from 0 to 1 on the root and stays there until the page reloads.
+   At 0 the gradient is plain ink, so switching the border image on changes nothing. */
+@property --p {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+:root {
+	/* bright and clear on black, deeper on white so the lines keep their weight */
+	--prism-l: 0.8;
+	--prism-c: 0.19;
+	--ink: linear-gradient(var(--fg), var(--fg));
+	--s1: var(--fg);
+	--s2: var(--fg);
+	--s3: var(--fg);
+	transition: --p calc(var(--t-slow) * 3) var(--ease);
+}
+:root.inverted {
+	--prism-l: 0.6;
+	--prism-c: 0.24;
+}
+:root.prism {
+	--p: 1;
+	--s1: color-mix(
+		in oklch,
+		var(--fg),
+		oklch(var(--prism-l) var(--prism-c) 215) calc(var(--p) * 100%)
+	);
+	--s2: color-mix(
+		in oklch,
+		var(--fg),
+		oklch(var(--prism-l) var(--prism-c) 285) calc(var(--p) * 100%)
+	);
+	--s3: color-mix(
+		in oklch,
+		var(--fg),
+		oklch(var(--prism-l) var(--prism-c) 350) calc(var(--p) * 100%)
+	);
+	--ink: linear-gradient(135deg, var(--s1), var(--s2) 50%, var(--s3));
+}
+/* important: the many `border` shorthands elsewhere would otherwise reset the image */
+.prism *,
+.prism *::before {
+	border-image: var(--ink) 1 !important;
+}

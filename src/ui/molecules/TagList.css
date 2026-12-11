@@ -1,0 +1,14 @@
+/* Small boxed words: a stack, a set of tools. */
+.tags {
+	list-style: none;
+	margin: var(--s-1) 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-2);
+}
+.tags li {
+	padding: 0 var(--s-2);
+	border: var(--line);
+	font-size: var(--step--1);
+}

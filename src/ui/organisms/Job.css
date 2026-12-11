@@ -1,0 +1,5 @@
+.job-title {
+	margin: 0;
+	font-size: var(--step-1);
+	line-height: var(--lh-heading);
+}

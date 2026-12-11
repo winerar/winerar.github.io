@@ -92,6 +92,8 @@ export default defineConfig(({ mode }) => {
 		css: { transformer: "lightningcss" },
 		build: {
 			cssMinify: "lightningcss",
+			// the site relies on @property and :is(); no need for prefixed fallbacks
+			cssTarget: ["chrome111", "edge111", "firefox128", "safari16.4"],
 			assetsInlineLimit: 0,
 		},
 	}

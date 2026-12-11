@@ -1,0 +1,39 @@
+/* Captions in the four corners of a face, level with the edge strips. */
+.corner {
+	position: absolute;
+	z-index: 2;
+	height: var(--edge);
+	display: flex;
+	align-items: center;
+	gap: var(--s-2);
+	font-size: var(--step--1);
+	letter-spacing: var(--track);
+	white-space: nowrap;
+	pointer-events: none;
+}
+.corner > * {
+	pointer-events: auto;
+}
+.corner-tl,
+.corner-bl {
+	left: var(--s-4);
+}
+.corner-tr,
+.corner-br {
+	right: var(--s-4);
+}
+.corner-tl,
+.corner-tr {
+	top: 0;
+}
+.corner-bl,
+.corner-br {
+	bottom: 0;
+}
+@media (max-width: 640px) {
+	.corner-tl,
+	.corner-tr,
+	.corner-br {
+		display: none;
+	}
+}

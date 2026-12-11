@@ -1,76 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks"
 import { experience, projects, skills } from "../constants"
 import Sheet from "./Sheet"
+import Check from "./components/Check"
+import PickList from "./components/PickList"
 import { CvState, Pick, SECTIONS, defaults, load, save } from "./state"
 
 const PX_PER_MM = 96 / 25.4
 const PAGE_MM = 297
 const FONT_MIN = 6.5
 const FONT_MAX = 10
-
-const Check = ({
-	checked,
-	onChange,
-	children,
-}: {
-	checked: boolean
-	onChange: (v: boolean) => void
-	children: preact.ComponentChildren
-}) => (
-	<label className="check">
-		<input
-			type="checkbox"
-			checked={checked}
-			onChange={(e) => onChange(e.currentTarget.checked)}
-		/>
-		<span>{children}</span>
-	</label>
-)
-
-const short = (text: string) =>
-	text.length > 70 ? text.slice(0, 68).trimEnd() + "…" : text
-
-const PickList = ({
-	title,
-	items,
-	picks,
-	set,
-}: {
-	title: string
-	items: Array<{ name: string; highlights: Array<string> }>
-	picks: Array<Pick>
-	set: (i: number, p: Pick) => void
-}) => (
-	<fieldset>
-		<legend>{title}</legend>
-		{items.map((it, i) => (
-			<div key={it.name} className="pick">
-				<Check
-					checked={picks[i].on}
-					onChange={(on) => set(i, { ...picks[i], on })}
-				>
-					<b>{it.name}</b>
-				</Check>
-				{picks[i].on &&
-					it.highlights.map((h, j) => (
-						<div key={h} className="pick-hl">
-							<Check
-								checked={picks[i].hl[j]}
-								onChange={(v) =>
-									set(i, {
-										...picks[i],
-										hl: picks[i].hl.map((x, k) => (k === j ? v : x)),
-									})
-								}
-							>
-								{short(h)}
-							</Check>
-						</div>
-					))}
-			</div>
-		))}
-	</fieldset>
-)
 
 const Builder = () => {
 	const [s, setS] = useState<CvState>(load)

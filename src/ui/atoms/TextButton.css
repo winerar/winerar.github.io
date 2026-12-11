@@ -1,0 +1,4 @@
+/* A button that reads as a link: the underline does the talking, not the outline. */
+.text-btn:focus-visible {
+	outline-color: transparent;
+}

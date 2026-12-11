@@ -1,0 +1,29 @@
+/* A face fills the screen. It is opaque, so a turning face hides whatever is
+   behind it: only the two faces in the turn are shown. */
+.face {
+	position: absolute;
+	inset: 0;
+	border: var(--line);
+	background: var(--bg);
+	visibility: hidden;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+.face.is-shown {
+	visibility: visible;
+}
+/* the scroll area sits between the edge strips, so text never runs under them */
+.face-body {
+	position: absolute;
+	inset: var(--edge);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: var(--s-6);
+	scrollbar-width: thin;
+	scrollbar-color: var(--fg) transparent;
+}
+@media (max-width: 640px) {
+	.face-body {
+		padding: var(--s-2) var(--s-1) var(--s-5);
+	}
+}

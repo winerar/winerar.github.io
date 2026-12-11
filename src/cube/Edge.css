@@ -1,0 +1,48 @@
+/* Edge zones: each face carries its own click strips, so the whole screen turns. */
+.edge {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--step--1);
+	letter-spacing: var(--track);
+	white-space: nowrap;
+	touch-action: manipulation;
+}
+.edge:focus-visible {
+	outline-color: transparent;
+}
+.edge-up,
+.edge-down {
+	left: var(--edge);
+	right: var(--edge);
+	height: var(--edge);
+}
+.edge-up {
+	top: 0;
+}
+.edge-down {
+	bottom: 0;
+}
+.edge-left,
+.edge-right {
+	top: var(--edge);
+	bottom: var(--edge);
+	width: var(--edge);
+	writing-mode: vertical-rl;
+}
+.edge-left {
+	left: 0;
+	transform: rotate(180deg);
+}
+.edge-right {
+	right: 0;
+}
+.edge-label {
+	padding: var(--s-1) var(--s-2);
+}
+/* the left label is turned upside down; turn its arrow back */
+.edge-left .arrow {
+	transform: rotate(180deg);
+}

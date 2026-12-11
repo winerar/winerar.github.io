@@ -1,0 +1,9 @@
+/* Cards side by side, as many columns as fit; one column on phones. */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(
+		auto-fit,
+		minmax(min(var(--card-min), 100%), 1fr)
+	);
+	gap: var(--s-4);
+}
