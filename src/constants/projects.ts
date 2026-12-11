@@ -6,11 +6,13 @@ export const projects: Array<IProject> = [
 		kind: "android app",
 		years: "2026 — now",
 		description:
-			"Family budget for Android: many currencies, fully offline, synced between phones, zero server cost.",
+			"Family budget for Android: many currencies, works offline, syncs the family. No own servers, no store.",
 		highlights: [
-			"Offline-first sync between phones: last-write-wins, tombstones, hybrid logical clock.",
-			"Firestore and Firebase Auth over REST from Kotlin Multiplatform, without the Firebase SDK.",
-			"28 modules, ~166k lines of Kotlin, ~3,500 tests, CI with weekly releases. Built with Claude Code agents.",
+			"Offline-first with one-way data flow: the UI reads only Room, sync writes into it. Clean Architecture.",
+			"Family sync: last-write-wins, hybrid clocks, tombstones; Firestore over REST, without the SDK.",
+			"Exact money: integer minor units in the original currency, converted at the rate of the transaction date.",
+			"Own design system guarded by screenshot, accessibility and rule tests; no hardcoded text, every string localized.",
+			"Self-updating APK and full CI/CD on GitHub Actions; built with Claude Code agents working under written rules.",
 		],
 		stack: [
 			"Kotlin",
