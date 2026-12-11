@@ -35,6 +35,18 @@
 	--lh-display: 1;
 	--track: 0.08em;
 	--track-tight: -0.04em;
+	/* two weights: text and emphasis */
+	--weight: 400;
+	--weight-bold: 700;
+	/* sizes that grow with the screen, between two steps */
+	--size-lead: clamp(var(--step-0), 2.5vw, var(--step-1));
+	--size-title: clamp(var(--step-3), 5vw, var(--step-4));
+	/* mark (~1.5em) + "karachevtsev" (12 characters, ~6.7em) stay inside the face at 320px */
+	--size-display: clamp(var(--step-2), 8vw, var(--step-5));
+	/* the gap after a slash or a mark before a word, in the word's own size */
+	--glyph-gap: 0.2em;
+	/* the site mark's width to height (its viewBox) */
+	--mark-ratio: 20.5 / 30;
 
 	/* layout: text measure, label column, block widths, grid cells */
 	--measure: 72ch;

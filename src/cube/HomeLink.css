@@ -9,5 +9,5 @@
 	display: block;
 	height: var(--icon);
 	width: auto;
-	aspect-ratio: 20.5 / 30;
+	aspect-ratio: var(--mark-ratio);
 }

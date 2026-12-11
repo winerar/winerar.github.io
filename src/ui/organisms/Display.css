@@ -3,10 +3,9 @@
 	margin: 0;
 	display: flex;
 	align-items: stretch;
-	gap: 0.2em;
-	/* mark (~1.5em) + "karachevtsev" (12 characters, ~6.7em) stay inside the face at 320px */
-	font-size: clamp(var(--step-2), 8vw, var(--step-5));
-	font-weight: 700;
+	gap: var(--glyph-gap);
+	font-size: var(--size-display);
+	font-weight: var(--weight-bold);
 	line-height: var(--lh-display);
 	letter-spacing: var(--track-tight);
 }
@@ -15,5 +14,5 @@
 	/* as tall as the two lines of the name */
 	height: calc(2em * var(--lh-display));
 	width: auto;
-	aspect-ratio: 20.5 / 30;
+	aspect-ratio: var(--mark-ratio);
 }

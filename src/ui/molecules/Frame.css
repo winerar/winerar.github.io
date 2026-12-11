@@ -12,7 +12,7 @@
 .frame h4 {
 	margin: 0;
 	font-size: var(--step-1);
-	font-weight: 700;
+	font-weight: var(--weight-bold);
 	line-height: var(--lh-heading);
 }
 @media (max-width: 640px) {
