@@ -1,0 +1,349 @@
+/* CV builder: the light theme of the cube. White, black 1px lines, JetBrains Mono, lowercase, square corners. */
+:root {
+	--fg: #000;
+	--bg: #fff;
+	--desk: #fff;
+	--line: 1px solid var(--fg);
+	--font: "JetBrains Mono", ui-monospace, monospace;
+	color-scheme: light;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	border-radius: 0;
+}
+html,
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font);
+	text-transform: lowercase;
+	-webkit-font-smoothing: antialiased;
+}
+a {
+	color: inherit;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+	margin: 0;
+}
+
+/* ---------- builder shell ---------- */
+.builder {
+	display: grid;
+	grid-template-columns: 340px 1fr;
+	min-height: 100vh;
+}
+.panel {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	overflow: auto;
+	padding: 20px;
+	border-right: var(--line);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	font-size: 12px;
+	line-height: 1.45;
+}
+.panel h1 {
+	font-size: 20px;
+	letter-spacing: -0.02em;
+	margin-bottom: 6px;
+}
+.panel fieldset {
+	margin: 0;
+	padding: 10px 12px 12px;
+	border: var(--line);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.panel legend {
+	padding: 0 6px;
+	letter-spacing: 0.08em;
+}
+.meter {
+	padding: 10px 12px;
+	border: var(--line);
+}
+.meter-bad {
+	outline: var(--line);
+	outline-offset: 3px;
+}
+.meter-bad::before {
+	content: "! ";
+}
+.check {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	cursor: pointer;
+}
+.check input {
+	appearance: none;
+	flex: none;
+	width: 13px;
+	height: 13px;
+	margin: 2px 0 0;
+	border: var(--line);
+	background: var(--bg);
+	display: grid;
+	place-content: center;
+	cursor: pointer;
+}
+.check input::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border: var(--line);
+	visibility: hidden;
+}
+.check input:checked::before {
+	visibility: visible;
+}
+.check input:focus-visible {
+	outline: var(--line);
+	outline-offset: 2px;
+}
+.pick {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.pick + .pick {
+	padding-top: 6px;
+	border-top: var(--line);
+}
+.pick-hl {
+	padding-left: 21px;
+}
+.range {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.range input {
+	width: 100%;
+	accent-color: var(--fg);
+}
+button {
+	font: inherit;
+	text-transform: inherit;
+	color: var(--fg);
+	background: var(--bg);
+	border: var(--line);
+	padding: 8px 12px;
+	cursor: pointer;
+	letter-spacing: 0.06em;
+}
+button:hover,
+button:focus-visible {
+	outline: var(--line);
+	outline-offset: 2px;
+}
+.actions {
+	display: flex;
+	gap: 10px;
+}
+.note {
+	opacity: 1;
+}
+code {
+	font-family: inherit;
+	border: var(--line);
+	padding: 0 4px;
+	white-space: nowrap;
+}
+.desk {
+	padding: 32px;
+	overflow: auto;
+	background: var(--desk);
+}
+
+/* ---------- the a4 sheet ---------- */
+.sheet {
+	--cv-font: 8pt;
+	position: relative;
+	width: 210mm;
+	min-height: 297mm;
+	margin: 0 auto;
+	padding: 11mm 12mm;
+	border: var(--line);
+	font-size: var(--cv-font);
+	line-height: 1.34;
+}
+.page-end {
+	position: absolute;
+	left: -12px;
+	right: -12px;
+	top: calc(297mm - 1px);
+	border-top: 1px dashed var(--fg);
+}
+.page-end::after {
+	content: "end of page 1";
+	position: absolute;
+	right: 0;
+	top: 2px;
+	font-size: 9px;
+	letter-spacing: 0.08em;
+}
+.sheet-inner {
+	display: flex;
+	flex-direction: column;
+	gap: 1.1em;
+}
+.cv-head {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 2em;
+	padding-bottom: 1em;
+	border-bottom: var(--line);
+}
+.cv-head h1 {
+	font-size: 2.7em;
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	margin-bottom: 0.35em;
+}
+.cv-role {
+	font-size: 1.15em;
+}
+.cv-contacts {
+	list-style: none;
+	padding: 0;
+	text-align: right;
+	align-self: end;
+}
+.cv-contacts a {
+	text-decoration: none;
+}
+.cv-muted {
+	opacity: 1;
+	font-weight: 300;
+}
+.cv-summary {
+	max-width: 100%;
+}
+.cv-cols {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8mm;
+	align-items: start;
+}
+.cv-skills {
+	display: grid;
+	gap: 0.2em;
+}
+.cv-skills div {
+	display: grid;
+	grid-template-columns: 16ch 1fr;
+	gap: 1ch;
+}
+.cv-skills dt {
+	font-weight: 700;
+}
+.cv-section {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8em;
+}
+.cv-section h2 {
+	font-size: 1.05em;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	padding-bottom: 0.25em;
+	border-bottom: var(--line);
+}
+.cv-item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	break-inside: avoid;
+}
+.cv-item-head {
+	display: flex;
+	justify-content: space-between;
+	gap: 1em;
+	align-items: baseline;
+}
+.cv-item-head h3 {
+	font-size: 1.05em;
+	font-weight: 700;
+}
+.cv-item-head > span {
+	flex: none;
+}
+.cv-dash {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+}
+.cv-dash li {
+	position: relative;
+	padding-left: 2ch;
+}
+.cv-dash li::before {
+	content: "—";
+	position: absolute;
+	left: 0;
+}
+.cv-stack {
+	font-weight: 300;
+}
+/* ---------- print: only the sheet, exactly one a4 page ---------- */
+@page {
+	size: A4;
+	margin: 0;
+}
+@media print {
+	.panel,
+	.page-end {
+		display: none;
+	}
+	.builder,
+	.desk {
+		display: block;
+		padding: 0;
+		min-height: 0;
+	}
+	.sheet {
+		border: 0;
+		height: 297mm;
+		overflow: hidden;
+	}
+}
+.print-only {
+	display: block;
+}
+.print-only .panel {
+	display: none;
+}
+.print-only .desk {
+	padding: 0;
+}
+.print-only .sheet {
+	border: 0;
+}
+@media (max-width: 900px) {
+	.builder {
+		grid-template-columns: 1fr;
+	}
+	.panel {
+		position: static;
+		height: auto;
+		border-right: 0;
+		border-bottom: var(--line);
+	}
+}

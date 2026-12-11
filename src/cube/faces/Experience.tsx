@@ -24,6 +24,13 @@ const Experience = () => (
 						{e.city}, {e.country}
 					</p>
 					<p>{e.description}</p>
+					{e.highlights && (
+						<ul className="dash">
+							{e.highlights.map((h) => (
+								<li key={h}>{h}</li>
+							))}
+						</ul>
+					)}
 					<ul className="tags">
 						{e.stack?.map((s) => (
 							<li key={s}>{s}</li>

@@ -23,6 +23,14 @@ npm install
 npm run dev      # dev server
 npm run build    # type-check, build and prerender to dist/
 npm run deploy   # build and publish dist/ to GitHub Pages
+npm run cv       # print the cv to src/assets/cv/alexander-karachevtsev-cv.pdf (needs playwright)
 ```
 
 Content lives in `src/constants`; the cube is in `src/cube`.
+
+## CV
+
+The CV is built from the same data as the site (`src/constants`).
+Run `npm run dev` and open `/cv.html`: it is a builder for choosing sections, highlights and skill groups and for setting the font size. It shows whether the sheet fits one A4 page, and "save pdf" prints it.
+`npm run cv` prints the default selection from `src/cv/state.ts` and fails if it does not fit on one page.
+The builder only runs on the dev server and is not part of the deployed site.

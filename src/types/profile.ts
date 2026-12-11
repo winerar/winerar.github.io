@@ -4,4 +4,6 @@ export type Profile = {
 	fullName: string
 	specialization: string
 	location: string
+	country: string
+	summary: string
 }

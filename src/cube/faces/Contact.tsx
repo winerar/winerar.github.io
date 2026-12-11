@@ -1,10 +1,9 @@
 import { contact } from "../../constants"
-import cv from "../../assets/cv/Alexander Karachevtsev CV 2024.pdf"
+import cv from "../../assets/cv/alexander-karachevtsev-cv.pdf"
 
 const Contact = () => {
 	const rows: Array<[string, string, string]> = [
 		["email", contact.email, `mailto:${contact.email}`],
-		["phone", contact.phone, `tel:${contact.phone}`],
 		["telegram", "@" + contact.telegram.split("/").pop(), contact.telegram],
 		["linkedin", "alexander-karachevtsev", contact.linkedIn],
 		["github", "winerar", contact.github],

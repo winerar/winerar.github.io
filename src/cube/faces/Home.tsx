@@ -1,4 +1,4 @@
-import { experience, profile } from "../../constants"
+import { experience, profile, skills } from "../../constants"
 import { FACE_IDS } from "../nav"
 import type { FaceProps } from "."
 
@@ -21,9 +21,11 @@ const Home = ({ go }: FaceProps) => {
 					</a>
 				</dd>
 				<dt>based</dt>
-				<dd>{profile.location}</dd>
+				<dd>
+					{profile.location}, {profile.country}
+				</dd>
 				<dt>stack</dt>
-				<dd>{now.stack?.slice(0, 4).join(" / ")}</dd>
+				<dd>{skills[0].items.slice(0, 3).join(" / ")} / MUI</dd>
 			</dl>
 			<nav className="index" aria-label="Pages">
 				{FACE_IDS.filter((f) => f !== "home").map((f, i) => (

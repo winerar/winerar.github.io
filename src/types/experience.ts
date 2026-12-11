@@ -15,4 +15,5 @@ export interface IExperience {
 	monthTo?: string
 	website?: string
 	stack?: Array<string>
+	highlights?: Array<string>
 }
