@@ -111,10 +111,8 @@ const Cube = () => {
 		el.style.transform = d ? poseAt(d, b, p) : ""
 	}, [])
 
-	const begin = useCallback((dir: Direction): Turn | null => {
-		const to = step(posRef.current, dir)
-		if (!to) return null
-		const t = { from: posRef.current, to, dir }
+	const begin = useCallback((dir: Direction): Turn => {
+		const t = { from: posRef.current, to: step(posRef.current, dir), dir }
 		setTurn(t)
 		return t
 	}, [])
@@ -162,7 +160,6 @@ const Cube = () => {
 		async (dir: Direction, speed = 1) => {
 			if (busy.current) return
 			const t = begin(dir)
-			if (!t) return
 			busy.current = true
 			await play(t, 0, 1, speed)
 		},
@@ -272,8 +269,7 @@ const Cube = () => {
 				sw.axis === "y" ? (dx < 0 ? "right" : "left") : dy < 0 ? "down" : "up"
 			if (dir !== sw.dir) {
 				sw.dir = dir
-				current = step(posRef.current, dir) ? begin(dir) : null
-				if (!current) setTurn(null)
+				current = begin(dir)
 			}
 			sw.p = current
 				? clamp(Math.abs(d) / (sw.axis === "y" ? b.w : b.h), 0, 0.98)
@@ -374,9 +370,7 @@ const Cube = () => {
 								<Content go={goTo} />
 							</div>
 							{DIRS.map((dir) => {
-								const next = step(here, dir)
-								if (!next) return null
-								const title = FACES[next.face].title
+								const title = FACES[step(here, dir).face].title
 								return (
 									<button
 										key={dir}

@@ -1,5 +1,6 @@
 // Navigation on the cube. Each turn is a 90° screen-space rotation of a box
-// sized to the viewport, so every face always fills the whole screen.
+// sized to the viewport, so every face always fills the whole screen and
+// every face turns in all four directions.
 
 export const FACE_IDS = [
 	"home",
@@ -24,14 +25,15 @@ export interface Position {
 const ringAt = (f: FaceId, shift: number) =>
 	RING[(RING.indexOf(f) + shift + 4) % 4]
 
-export function step(p: Position, dir: Direction): Position | null {
+export function step(p: Position, dir: Direction): Position {
 	if (RING.includes(p.face)) {
 		if (dir === "right") return at(ringAt(p.face, 1))
 		if (dir === "left") return at(ringAt(p.face, -1))
 		return { face: dir === "up" ? "notes" : "contact", base: p.face }
 	}
-	// top and bottom only turn vertically: sideways the page would land on its side
-	if (dir === "left" || dir === "right") return null
+	// top and bottom: the edges border the ring faces around the one you came from
+	if (dir === "right") return at(ringAt(p.base, 1))
+	if (dir === "left") return at(ringAt(p.base, -1))
 	const back =
 		(p.face === "notes" && dir === "down") ||
 		(p.face === "contact" && dir === "up")
