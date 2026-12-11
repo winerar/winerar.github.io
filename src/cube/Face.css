@@ -23,7 +23,9 @@
 .face-body {
 	position: absolute;
 	inset: var(--edge);
-	overflow: auto;
+	/* scrolls only down: a link's underline runs 1ch past the word and, at the
+	   edge of a narrow phone, would otherwise make the page slide sideways */
+	overflow: hidden auto;
 	overscroll-behavior: contain;
 	padding: var(--s-6);
 	scrollbar-width: thin;
