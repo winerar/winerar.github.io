@@ -15,6 +15,13 @@ try {
 }
 
 const svg = readFileSync("public/favicon.svg", "utf8")
+// raster icons have no colour scheme: white mark on a black tile, a little smaller than the svg
+const tile = svg
+	.replace(/<style>.*<\/style>/, '<path fill="#000" d="M0 0h32v32H0z"/>')
+	.replace(
+		'<path fill="none"',
+		'<path transform="translate(3.2 3.2) scale(.8)" stroke="#fff" fill="none"',
+	)
 const font = readFileSync(
 	"src/assets/fonts/jetbrains-mono-latin-wght-normal.woff2",
 ).toString("base64")
@@ -31,7 +38,7 @@ async function png(size, html) {
 const icon = (n) =>
 	png(
 		[n, n],
-		`<style>*{margin:0}svg{display:block;width:${n}px;height:${n}px}</style>${svg}`,
+		`<style>*{margin:0}svg{display:block;width:${n}px;height:${n}px}</style>${tile}`,
 	)
 
 // favicon.ico: 16, 32 and 48 px PNGs in one ICO container
@@ -68,7 +75,7 @@ h1{font-size:104px;line-height:.95;letter-spacing:-.04em;font-weight:700}
 .r svg{width:72px;height:72px}
 </style>
 <div class="f"><p class="e">/frontend developer</p><h1>alexander<br>karachevtsev</h1>
-<div class="r"><p>react · typescript · buenos aires<br>winerar.github.io</p>${svg}</div></div>`,
+<div class="r"><p>react · typescript · buenos aires<br>winerar.github.io</p>${tile}</div></div>`,
 )
 writeFileSync("public/og.png", og)
 await browser.close()
