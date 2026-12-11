@@ -1,5 +1,6 @@
 import { experience, profile, skills } from "../../constants"
 import { FACE_IDS } from "../nav"
+import Mark from "../Mark"
 import type { FaceProps } from "."
 
 const Home = ({ go }: FaceProps) => {
@@ -8,9 +9,12 @@ const Home = ({ go }: FaceProps) => {
 		<div className="home">
 			<p className="eyebrow">{profile.specialization}</p>
 			<h1 className="display">
-				{profile.firstName}
-				<br />
-				{profile.lastName}
+				<Mark className="display-mark" />
+				<span>
+					{profile.firstName}
+					<br />
+					{profile.lastName}
+				</span>
 			</h1>
 			<dl className="spec">
 				<dt>now</dt>

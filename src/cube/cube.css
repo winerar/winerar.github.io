@@ -10,6 +10,11 @@
 	--step-1: 18px;
 	--step-2: 26px;
 	--edge: 44px;
+	/* motion: one curve, three speeds. Every state change goes through these. */
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--t-fast: 140ms;
+	--t: 240ms;
+	--t-slow: 480ms;
 	color-scheme: dark;
 }
 :root.inverted {
@@ -40,17 +45,33 @@ body,
 	line-height: 1.6;
 }
 
+a,
+button {
+	/* focus rings grow out of the element instead of popping in */
+	outline: 1px solid transparent;
+	outline-offset: 0;
+	transition:
+		outline-color var(--t) var(--ease),
+		outline-offset var(--t) var(--ease),
+		text-underline-offset var(--t) var(--ease),
+		text-decoration-color var(--t) var(--ease);
+}
 a {
 	color: inherit;
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 }
+/* the underline drops away from the text on hover and snaps back on press */
 a:hover {
-	text-decoration-style: dashed;
+	text-underline-offset: 6px;
+}
+a:active {
+	text-underline-offset: 1px;
+	transition-duration: var(--t-fast);
 }
 :focus-visible {
-	outline: var(--line);
+	outline-color: var(--fg);
 	outline-offset: 3px;
 }
 button {
@@ -141,18 +162,39 @@ button {
 .edge-label {
 	padding: 4px 8px;
 	border: 1px solid transparent;
+	outline: 1px solid transparent;
+	outline-offset: 0;
+	transition:
+		border-color var(--t) var(--ease),
+		outline-color var(--t) var(--ease),
+		outline-offset var(--t) var(--ease),
+		transform var(--t) var(--ease);
+}
+/* the label leans towards the side the cube will turn to */
+.edge-up {
+	--lean: 0, -4px;
+}
+.edge-down {
+	--lean: 0, 4px;
+}
+.edge-left,
+.edge-right {
+	/* left is rotated 180°, so +x points left on screen */
+	--lean: 4px, 0;
 }
 .edge:hover .edge-label {
 	border-color: var(--fg);
+	transform: translate(var(--lean));
 }
 .edge:active .edge-label {
-	border-style: dashed;
+	transform: translate(var(--lean)) scale(0.94);
+	transition-duration: var(--t-fast);
 }
 .edge:focus-visible {
 	outline: none;
 }
 .edge:focus-visible .edge-label {
-	outline: var(--line);
+	outline-color: var(--fg);
 	outline-offset: 2px;
 }
 .corner {
@@ -190,6 +232,13 @@ button.corner {
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 }
+.text-btn:hover {
+	text-underline-offset: 6px;
+}
+.text-btn:active {
+	text-underline-offset: 1px;
+	transition-duration: var(--t-fast);
+}
 
 /* ---------- page content ---------- */
 .page,
@@ -224,11 +273,24 @@ button.corner {
 }
 .display {
 	margin: 0;
-	font-size: clamp(40px, 9vw, 120px);
+	/* mark (~1.5em) + "karachevtsev" (12 characters, ~6.7em) stay inside the face at 320px */
+	font-size: clamp(24px, 8vw, 116px);
 	font-weight: 700;
 	line-height: 0.95;
 	letter-spacing: -0.04em;
 	text-transform: lowercase;
+}
+/* the name with the site mark before it, the mark as tall as both lines */
+.display {
+	display: flex;
+	align-items: stretch;
+	gap: 0.22em;
+}
+.display-mark {
+	flex: none;
+	height: 1.9em;
+	width: auto;
+	aspect-ratio: 20.5 / 30;
 }
 .title {
 	margin: 0;
@@ -244,7 +306,7 @@ button.corner {
 }
 .lead {
 	margin: 0;
-	font-size: var(--step-1);
+	font-size: clamp(15px, 1.2vw + 11px, 18px);
 	max-width: 64ch;
 }
 .muted {
@@ -252,6 +314,13 @@ button.corner {
 }
 p {
 	margin: 0;
+	text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4 {
+	text-wrap: balance;
 }
 
 .spec {
@@ -271,6 +340,8 @@ p {
 	border-right: var(--line);
 	font-size: var(--step--1);
 	letter-spacing: 0.08em;
+	/* same line box as the value, so both sit on one baseline */
+	line-height: calc(var(--step-0) * 1.6);
 }
 .spec > dt:nth-last-of-type(1),
 .spec > dd:last-child {
@@ -282,7 +353,7 @@ p {
 }
 .spec-row {
 	display: grid;
-	grid-template-columns: 120px 1fr;
+	grid-template-columns: 19ch 1fr;
 }
 .spec-row:last-child dt,
 .spec-row:last-child dd {
@@ -303,19 +374,31 @@ p {
 .index a {
 	display: flex;
 	justify-content: space-between;
+	align-items: baseline;
 	padding: 12px 14px;
 	border-right: var(--line);
 	border-bottom: var(--line);
 	text-decoration: none;
 }
+.index-n {
+	transition: transform var(--t) var(--ease);
+}
+/* an inner frame closes in on the cell, the number steps forward */
 .index a:hover {
-	outline: var(--line);
+	outline-color: var(--fg);
 	outline-offset: -5px;
+}
+.index a:hover .index-n {
+	transform: translateX(4px);
+}
+.index a:active {
+	outline-offset: -8px;
+	transition-duration: var(--t-fast);
 }
 
 .grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 	gap: 16px;
 }
 .frame {
@@ -350,6 +433,7 @@ blockquote {
 .rows li {
 	display: grid;
 	grid-template-columns: 180px 1fr;
+	align-items: baseline;
 	gap: 16px;
 	padding: 12px 0;
 	border-bottom: var(--line);
@@ -435,8 +519,12 @@ small {
 	letter-spacing: 0.08em;
 }
 .button:hover {
-	outline: var(--line);
-	outline-offset: 3px;
+	outline-color: var(--fg);
+	outline-offset: 4px;
+}
+.button:active {
+	outline-offset: 1px;
+	transition-duration: var(--t-fast);
 }
 
 @media (max-width: 640px) {
@@ -450,12 +538,50 @@ small {
 		grid-template-columns: 1fr;
 		gap: 4px;
 	}
-	.spec-row {
-		grid-template-columns: 90px 1fr;
+	/* narrow screens: the label goes above its value instead of beside it */
+	.spec-wide .spec-row {
+		grid-template-columns: 1fr;
+	}
+	.spec-wide .spec-row dt {
+		border-right: 0;
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+	.frame {
+		padding: 14px;
 	}
 	.corner-tr,
 	.corner-tl,
 	.hint {
 		display: none;
+	}
+}
+
+/* ---------- theme switch: the new theme wipes down over the old one ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+	animation: wipe 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes wipe {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+
+/* ---------- reduced motion: every state still changes, just at once ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after,
+	::view-transition-new(root) {
+		transition-duration: 0s !important;
+		animation-duration: 0s !important;
 	}
 }

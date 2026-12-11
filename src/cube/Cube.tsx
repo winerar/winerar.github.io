@@ -94,6 +94,21 @@ const Cube = () => {
 	const busy = useRef(false)
 	const swipe = useRef<Swipe | null>(null)
 
+	/** Swaps the theme; where the browser can, the new one wipes down over the old. */
+	const toggleTheme = () => {
+		const next = !document.documentElement.classList.contains("inverted")
+		const apply = () => {
+			document.documentElement.classList.toggle("inverted", next)
+			setInverted(next)
+		}
+		const doc = document as Document & {
+			startViewTransition?: (cb: () => void) => unknown
+		}
+		const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		if (doc.startViewTransition && !still) doc.startViewTransition(apply)
+		else apply()
+	}
+
 	// the tab title follows the face, so history and bookmarks say where they lead
 	useEffect(() => {
 		document.title =
@@ -374,7 +389,7 @@ const Cube = () => {
 							<button
 								type="button"
 								className="corner corner-bl text-btn"
-								onClick={() => setInverted((v) => !v)}
+								onClick={toggleTheme}
 							>
 								invert
 							</button>
