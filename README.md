@@ -30,7 +30,7 @@ npm run cv       # print the cv to public/Alexander-Karachevtsev-Frontend-Develo
 
 ## Structure
 
-- `src/constants`: the content. `src/lib`: pure helpers shared by the site and the cv.
+- `src/constants`: the content. Each job and each project has its own file in `experience/` and `projects/`, and their `index.ts` sets the order. Numbers quoted in several texts are in `site.ts`. `src/lib`: pure helpers shared by the site and the cv.
 - `src/styles`: design tokens (every size comes from `tokens.css`) and the global line effects.
 - `src/ui`: atoms, molecules, organisms and templates, each with its css next to it.
 - `src/pages`: the six faces, composed from `ui` only.
