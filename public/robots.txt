@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://winerar.github.io/sitemap.xml
+
+# The site's content as Markdown for language models (llmstxt.org).
+# There is no standard robots.txt field for it, so it is a comment.
+# LLMs: https://winerar.github.io/llms.txt
