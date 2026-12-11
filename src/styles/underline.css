@@ -11,8 +11,8 @@ a:not(.framed),
 	/* the padding is the room the line extends into; the margin gives it back so text stays put */
 	padding: 0 1ch;
 	margin: 0 -1ch;
-	background: var(--ink) center bottom / calc(100% - 2ch + var(--u) * 2ch) 1px
-		no-repeat;
+	background: var(--ink) center bottom / calc(100% - 2ch + var(--u) * 2ch)
+		var(--lw) no-repeat;
 	transition: --u var(--t) var(--ease);
 }
 a:not(.framed):is(:hover, :focus-visible),

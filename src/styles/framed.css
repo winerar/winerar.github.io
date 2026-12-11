@@ -26,14 +26,14 @@
 	-webkit-mask: var(--corners);
 	mask: var(--corners);
 	--corners:
-		var(--m) left top / var(--k) 1px no-repeat,
-		var(--m) left top / 1px var(--k) no-repeat,
-		var(--m) right top / var(--k) 1px no-repeat,
-		var(--m) right top / 1px var(--k) no-repeat,
-		var(--m) right bottom / var(--k) 1px no-repeat,
-		var(--m) right bottom / 1px var(--k) no-repeat,
-		var(--m) left bottom / var(--k) 1px no-repeat,
-		var(--m) left bottom / 1px var(--k) no-repeat;
+		var(--m) left top / var(--k) var(--lw) no-repeat,
+		var(--m) left top / var(--lw) var(--k) no-repeat,
+		var(--m) right top / var(--k) var(--lw) no-repeat,
+		var(--m) right top / var(--lw) var(--k) no-repeat,
+		var(--m) right bottom / var(--k) var(--lw) no-repeat,
+		var(--m) right bottom / var(--lw) var(--k) no-repeat,
+		var(--m) left bottom / var(--k) var(--lw) no-repeat,
+		var(--m) left bottom / var(--lw) var(--k) no-repeat;
 	transition:
 		--b var(--t) var(--ease),
 		--a var(--t-fast) var(--ease) var(--t-fast);

@@ -5,7 +5,9 @@
 	/* colour: two inks and one line */
 	--fg: #fff;
 	--bg: #000;
-	--line: 1px solid var(--fg);
+	/* every line on the site is this thick (2px while the cube turns: cube/Face.css) */
+	--lw: 1px;
+	--line: var(--lw) solid var(--fg);
 
 	/* space: a 4px grid, seven steps */
 	--s-1: 4px;

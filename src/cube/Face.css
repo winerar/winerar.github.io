@@ -13,13 +13,16 @@
 	visibility: visible;
 }
 /* While the cube turns, each moving face is drawn once into its own GPU layer and
-   the layer is turned, not redrawn: the GPU samples it with bilinear filtering, so
-   thin lines stay smooth instead of breaking into steps, and no frame repaints.
-   The transparent outline gives the layer a soft edge (Firefox antialiases by it).
-   At rest the layers are dropped and everything is drawn sharp again. */
+   the layer is turned, not redrawn: the GPU samples it with bilinear filtering and
+   no frame repaints. The transparent outline gives the layer a soft edge (Firefox
+   antialiases by it). Lines go 2px for the turn: mid-turn the face shrinks to about
+   half, and a 1px line would break into steps. At rest everything is 1px and sharp. */
 .is-turning .face.is-shown {
 	will-change: transform;
 	outline: 1px solid transparent;
+	--lw: 2px;
+	--line: var(--lw) solid var(--fg);
+	--mark-stroke: 4;
 }
 /* the scroll area sits between the edge strips, so text never runs under them */
 .face-body {
