@@ -5,7 +5,7 @@
 	/* colour: two inks and one line */
 	--fg: #fff;
 	--bg: #000;
-	/* every line on the site is this thick (2px while the cube turns: cube/Face.css) */
+	/* every line on the site is this thick */
 	--lw: 1px;
 	--line: var(--lw) solid var(--fg);
 

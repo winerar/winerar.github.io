@@ -30,14 +30,21 @@ export function sideTransform(d: Direction, b: Box) {
 export const frontTransform = (d: Direction, b: Box) =>
 	`translateZ(${depthOf(d, b) / 2}px)`
 
+/** How far the cube backs away mid-turn, in screen sizes. Little: the further it
+ * goes, the smaller the face, and the more its thin lines break into steps. */
+const PULL = 0.35
+
 /** Cube pose at progress p (0 → 1) of a turn. */
 export function poseAt(d: Direction, b: Box, p: number) {
 	const depth = depthOf(d, b)
-	const pull = Math.max(b.w, b.h) * 1.1 * Math.sin(Math.PI * p)
+	const pull = Math.max(b.w, b.h) * PULL * Math.sin(Math.PI * p)
 	const angle = 90 * p * (d === "right" || d === "up" ? -1 : 1)
 	const axis = isHorizontal(d) ? "Y" : "X"
 	return `translateZ(${-depth / 2 - pull}px) rotate${axis}(${angle}deg)`
 }
+
+/** How far the lines have faded at progress p: 0 at rest, 1 mid-turn (cube/Face.css). */
+export const fadeAt = (p: number) => Math.sin(Math.PI * p).toFixed(2)
 
 /** Ease in-out cubic: slow off the mark, slow into place. */
 export const ease = (t: number) =>

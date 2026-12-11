@@ -12,17 +12,27 @@
 .face.is-shown {
 	visibility: visible;
 }
-/* While the cube turns, each moving face is drawn once into its own GPU layer and
-   the layer is turned, not redrawn: the GPU samples it with bilinear filtering and
-   no frame repaints. The transparent outline gives the layer a soft edge (Firefox
-   antialiases by it). Lines go 2px for the turn: mid-turn the face shrinks to about
-   half, and a 1px line would break into steps. At rest everything is 1px and sharp. */
+/* While the cube turns, each moving face gets its own GPU layer: the GPU samples
+   it with bilinear filtering, so lines stay smooth. The transparent outline gives
+   the layer a soft edge (Firefox antialiases by it). At rest the layers go away. */
 .is-turning .face.is-shown {
 	will-change: transform;
 	outline: 1px solid transparent;
-	--lw: 2px;
-	--line: var(--lw) solid var(--fg);
-	--mark-stroke: 4;
+}
+/* Lines (not text) fade towards the background as the turn peaks and come back on
+   arrival: a thin line that still crawls a little crawls in grey, not in white.
+   --fade runs 0 → 1 → 0 over the turn (cube/pose.ts). The prism keeps its colours. */
+:root:not(.prism) .is-turning .face.is-shown {
+	--lc: color-mix(
+		in oklab,
+		var(--fg) calc(100% - var(--fade, 0) * 40%),
+		var(--bg)
+	);
+	--line: var(--lw) solid var(--lc);
+	--ink: linear-gradient(var(--lc), var(--lc));
+	--s1: var(--lc);
+	--s2: var(--lc);
+	--s3: var(--lc);
 }
 /* the scroll area sits between the edge strips, so text never runs under them */
 .face-body {
