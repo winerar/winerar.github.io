@@ -34,7 +34,7 @@ const Cube = ({ pages, html }: CubeProps) => {
 
 	return (
 		<main
-			className="stage"
+			className={turn ? "stage is-turning" : "stage"}
 			style={
 				box ? { perspective: `${Math.max(box.w, box.h) * 2}px` } : undefined
 			}

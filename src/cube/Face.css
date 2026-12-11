@@ -12,6 +12,10 @@
 .face.is-shown {
 	visibility: visible;
 }
+/* while the cube turns, the two faces in motion are blurred by a hair (cube/pose.ts) */
+.is-turning .face.is-shown {
+	filter: blur(var(--soften, 0px));
+}
 /* the scroll area sits between the edge strips, so text never runs under them */
 .face-body {
 	position: absolute;

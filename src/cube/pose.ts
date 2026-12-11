@@ -39,6 +39,12 @@ export function poseAt(d: Direction, b: Box, p: number) {
 	return `translateZ(${-depth / 2 - pull}px) rotate${axis}(${angle}deg)`
 }
 
+/** Blur radius for the moving faces at progress p: 0 at rest, up to 0.4px mid-turn.
+ * A thin line under perspective breaks into a beaded, crawling row of pixels; this
+ * just enough blur evens it out, and nobody reads text in the middle of a turn. */
+export const softenAt = (p: number) =>
+	Math.round(0.4 * Math.sin(Math.PI * p) * 100) / 100
+
 /** Ease in-out cubic: slow off the mark, slow into place. */
 export const ease = (t: number) =>
 	t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2

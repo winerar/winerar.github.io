@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "preact/hooks"
 import { countView } from "../../lib/analytics"
 import { prefersReducedMotion } from "../../lib/motion"
 import { Direction, FaceId, Position, at, isFace, route, step } from "../nav"
-import { Box, ease, poseAt } from "../pose"
+import { Box, ease, poseAt, softenAt } from "../pose"
 
 /** One full turn, in ms. */
 const DURATION = 1100
@@ -39,6 +39,8 @@ export function useTurns(boxRef: RefObject<Box | null>) {
 			const b = boxRef.current
 			if (!el || !b) return
 			el.style.transform = d ? poseAt(d, b, p) : ""
+			// lines soften towards the middle of a turn, where they shimmer most, and are sharp again on arrival
+			el.style.setProperty("--soften", d ? `${softenAt(p)}px` : "0px")
 		},
 		[boxRef],
 	)
