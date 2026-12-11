@@ -30,6 +30,8 @@ const Contact = () => {
 				className="button framed"
 				href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
 				download="Alexander Karachevtsev — Frontend Developer CV.pdf"
+				// a small thank-you: every line on the site catches the light until reload
+				onClick={() => document.documentElement.classList.add("prism")}
 			>
 				download cv ↓
 			</a>

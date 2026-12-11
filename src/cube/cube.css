@@ -83,7 +83,7 @@ a:not(.framed),
 	/* the padding is the room the line extends into; the margin gives it back so text stays put */
 	padding: 0 1ch;
 	margin: 0 -1ch;
-	background: linear-gradient(var(--fg), var(--fg)) center bottom / calc(100% - 2ch + var(--u) * 2ch) 1px no-repeat;
+	background: var(--ink) center bottom / calc(100% - 2ch + var(--u) * 2ch) 1px no-repeat;
 	transition: --u var(--t) var(--ease);
 }
 a:not(.framed):is(:hover, :focus-visible),
@@ -95,7 +95,9 @@ a:not(.framed):is(:hover, :focus-visible),
 /* pressed: the line breaks into dashes */
 a:not(.framed):active,
 .text-btn:active > span {
-	background-image: repeating-linear-gradient(90deg, var(--fg) 0 3px, transparent 3px 5px);
+	background-image:
+		repeating-linear-gradient(90deg, transparent 0 3px, var(--bg) 3px 5px),
+		var(--ink);
 }
 
 /* ---------- frames: four corners appear, then grow until they close ---------- */
@@ -107,28 +109,21 @@ a:not(.framed):active,
 	position: absolute;
 	inset: var(--ins, 0);
 	pointer-events: none;
+	/* the ink fills the box; the mask cuts it down to the corner strokes */
+	background: var(--ink);
 	--k: calc(var(--a) * 6px + var(--b) * (50% - 6px));
-	--c: linear-gradient(var(--fg), var(--fg));
-	background-image: var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c);
-	background-repeat: no-repeat;
-	background-position:
-		left top,
-		left top,
-		right top,
-		right top,
-		right bottom,
-		right bottom,
-		left bottom,
-		left bottom;
-	background-size:
-		var(--k) 1px,
-		1px var(--k),
-		var(--k) 1px,
-		1px var(--k),
-		var(--k) 1px,
-		1px var(--k),
-		var(--k) 1px,
-		1px var(--k);
+	--m: linear-gradient(#000, #000);
+	-webkit-mask: var(--corners);
+	mask: var(--corners);
+	--corners:
+		var(--m) left top / var(--k) 1px no-repeat,
+		var(--m) left top / 1px var(--k) no-repeat,
+		var(--m) right top / var(--k) 1px no-repeat,
+		var(--m) right top / 1px var(--k) no-repeat,
+		var(--m) right bottom / var(--k) 1px no-repeat,
+		var(--m) right bottom / 1px var(--k) no-repeat,
+		var(--m) left bottom / var(--k) 1px no-repeat,
+		var(--m) left bottom / 1px var(--k) no-repeat;
 	transition:
 		--b var(--t) var(--ease),
 		--a var(--t-fast) var(--ease) 180ms;
@@ -144,8 +139,9 @@ a:not(.framed):active,
 /* pressed: the closed frame turns into a hatched line */
 .framed:is(a, button):active::after,
 .edge:active > .framed::after {
-	-webkit-mask: repeating-linear-gradient(45deg, #000 0 3px, transparent 3px 5px);
-	mask: repeating-linear-gradient(45deg, #000 0 3px, transparent 3px 5px);
+	background:
+		repeating-linear-gradient(45deg, transparent 0 3px, var(--bg) 3px 5px),
+		var(--ink);
 }
 .framed:focus-visible,
 .edge:focus-visible {
@@ -588,6 +584,41 @@ small {
 	to {
 		clip-path: inset(0);
 	}
+}
+
+/* ---------- prism: once the cv is downloaded, every line catches the light ----------
+   --p eases from 0 to 1 on the root and stays there until the page reloads.
+   At 0 the gradient is plain ink, so switching the border image on changes nothing. */
+@property --p {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+:root {
+	/* bright and clear on black, deeper on white so the lines keep their weight */
+	--prism-l: 0.8;
+	--prism-c: 0.19;
+	--ink: linear-gradient(var(--fg), var(--fg));
+	--s1: var(--fg);
+	--s2: var(--fg);
+	--s3: var(--fg);
+	transition: --p 1600ms var(--ease);
+}
+:root.inverted {
+	--prism-l: 0.6;
+	--prism-c: 0.24;
+}
+:root.prism {
+	--p: 1;
+	--s1: color-mix(in oklch, var(--fg), oklch(var(--prism-l) var(--prism-c) 215) calc(var(--p) * 100%));
+	--s2: color-mix(in oklch, var(--fg), oklch(var(--prism-l) var(--prism-c) 285) calc(var(--p) * 100%));
+	--s3: color-mix(in oklch, var(--fg), oklch(var(--prism-l) var(--prism-c) 350) calc(var(--p) * 100%));
+	--ink: linear-gradient(135deg, var(--s1), var(--s2) 50%, var(--s3));
+}
+/* important: the many `border` shorthands elsewhere would otherwise reset the image */
+.prism *,
+.prism *::before {
+	border-image: var(--ink) 1 !important;
 }
 
 /* ---------- reduced motion: every state still changes, just at once ---------- */
