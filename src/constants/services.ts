@@ -14,6 +14,6 @@ export const services: Array<IService> = [
 	{
 		name: "tests & tooling",
 		description:
-			"Stable UI autotests and developer tools for teams and AI agents: VS Code extensions, CLIs, MCP servers, CI pipelines.",
+			"Reliable, fast E2E tests: isolated, with data seeded through the API and parallel runs. A UI that is easy to automate, and Claude Code hooks that take routine off the team.",
 	},
 ]

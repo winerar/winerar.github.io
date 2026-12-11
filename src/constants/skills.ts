@@ -70,7 +70,6 @@ export const skills: Array<ISkillGroup> = [
 		name: "Tools & AI",
 		items: [
 			"Node.js",
-			"VS Code Extension API",
 			"Claude Code (hooks, agents)",
 			"MCP",
 			"Ollama embeddings",

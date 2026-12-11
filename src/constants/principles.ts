@@ -30,6 +30,6 @@ export const principles: Array<IService> = [
 	{
 		name: "machines check, people talk",
 		description:
-			"Routine belongs to machines: I work on the reliability and infrastructure of E2E tests and set up Claude Code hooks for the team. That leaves review for the part that matters: explaining why, not just asking to redo it.",
+			"Routine belongs to machines: I made our E2E tests isolated, parallel and reliable, and set up Claude Code hooks for the team. That leaves review for the part that matters: explaining why, not just asking to redo it.",
 	},
 ]

@@ -15,8 +15,8 @@ export const experience: Array<IExperience> = [
 			"Moved the main screens of ARES Kudo to a new design system: light and dark themes, mobile layouts, MUI 7 and Emotion.",
 			"Built key components of the ARES CAD editor ribbon in React and MUI.",
 			"Built AI features: connected ARES Kudo to AI clients over MCP.",
-			"Made the Java/Selenium UI autotests stable and fast: Page Object, parallel runs, reports in Allure and Xray.",
-			"Built developer tools for the team and AI agents (VS Code extension, Claude Code hooks, MCP) that automate the task cycle from Jira to release.",
+			"Made the E2E tests reliable and fast: isolated sanity tests with API-seeded data, parallel runs and a UI built for automation.",
+			"Set up Claude Code hooks that take routine steps off the team.",
 		],
 		stack: [
 			"React 19",
