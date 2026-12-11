@@ -82,11 +82,19 @@ interface Swipe {
 	p: number
 }
 
+/** localStorage key for the chosen theme; index.html reads it before first paint. */
+const THEME_KEY = "theme"
+
 const Cube = () => {
 	const [box, setBox] = useState<Box | null>(null)
 	const [pos, setPos] = useState<Position>(at("home"))
 	const [turn, setTurn] = useState<Turn | null>(null)
-	const [inverted, setInverted] = useState(false)
+	// the head script has already applied a saved theme before first paint
+	const [inverted, setInverted] = useState(
+		() =>
+			typeof document !== "undefined" &&
+			document.documentElement.classList.contains("inverted"),
+	)
 
 	const cubeRef = useRef<HTMLDivElement>(null)
 	const posRef = useRef<Position>(at("home"))
@@ -314,6 +322,11 @@ const Cube = () => {
 
 	useEffect(() => {
 		document.documentElement.classList.toggle("inverted", inverted)
+		try {
+			localStorage.setItem(THEME_KEY, inverted ? "inverted" : "default")
+		} catch {
+			// storage can be blocked; the theme then lasts for this visit only
+		}
 	}, [inverted])
 
 	const roleOf = (id: FaceId): "front" | "side" | null => {

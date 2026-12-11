@@ -38,6 +38,13 @@
 		<meta name="twitter:card" content="summary_large_image" />
 
 		<meta name="yandex-verification" content="f88dc955342388dd" />
+		<!-- apply the saved theme before first paint -->
+		<script>
+			try {
+				if (localStorage.getItem("theme") === "inverted")
+					document.documentElement.classList.add("inverted")
+			} catch {}
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>
