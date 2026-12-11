@@ -35,6 +35,7 @@ const Home = ({ go }: FaceProps) => {
 				{FACE_IDS.filter((f) => f !== "home").map((f, i) => (
 					<a
 						key={f}
+						className="framed"
 						href={`#${f}`}
 						onClick={(e) => {
 							e.preventDefault()

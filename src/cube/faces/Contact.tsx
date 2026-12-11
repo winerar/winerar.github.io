@@ -27,7 +27,7 @@ const Contact = () => {
 				))}
 			</dl>
 			<a
-				className="button"
+				className="button framed"
 				href="./Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
 				download="Alexander Karachevtsev — Frontend Developer CV.pdf"
 			>

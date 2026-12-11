@@ -1,4 +1,22 @@
 /* Cube site: two colours, 1px lines, no fills, square corners, JetBrains Mono everywhere. */
+
+/* Interaction states never move anything: they only draw lines.
+   --u drives link underlines, --a/--b drive frame corners. */
+@property --u {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+@property --a {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+@property --b {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
 :root {
 	--fg: #fff;
 	--bg: #000;
@@ -47,32 +65,91 @@ body,
 
 a,
 button {
-	/* focus rings grow out of the element instead of popping in */
 	outline: 1px solid transparent;
-	outline-offset: 0;
-	transition:
-		outline-color var(--t) var(--ease),
-		outline-offset var(--t) var(--ease),
-		text-underline-offset var(--t) var(--ease),
-		text-decoration-color var(--t) var(--ease);
+	outline-offset: 3px;
+	transition: outline-color var(--t) var(--ease);
 }
 a {
 	color: inherit;
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 3px;
-}
-/* the underline drops away from the text on hover and snaps back on press */
-a:hover {
-	text-underline-offset: 6px;
-}
-a:active {
-	text-underline-offset: 1px;
-	transition-duration: var(--t-fast);
+	text-decoration: none;
 }
 :focus-visible {
 	outline-color: var(--fg);
-	outline-offset: 3px;
+}
+
+/* ---------- links: the underline runs on past both ends of the word, like a ruler line ---------- */
+a:not(.framed),
+.text-btn > span {
+	/* the padding is the room the line extends into; the margin gives it back so text stays put */
+	padding: 0 1ch;
+	margin: 0 -1ch;
+	background: linear-gradient(var(--fg), var(--fg)) center bottom / calc(100% - 2ch + var(--u) * 2ch) 1px no-repeat;
+	transition: --u var(--t) var(--ease);
+}
+a:not(.framed):is(:hover, :focus-visible),
+.text-btn:focus-visible,
+.text-btn:is(:hover, :focus-visible) > span {
+	--u: 1;
+	outline-color: transparent;
+}
+/* pressed: the line breaks into dashes */
+a:not(.framed):active,
+.text-btn:active > span {
+	background-image: repeating-linear-gradient(90deg, var(--fg) 0 3px, transparent 3px 5px);
+}
+
+/* ---------- frames: four corners appear, then grow until they close ---------- */
+.framed {
+	position: relative;
+}
+.framed::after {
+	content: "";
+	position: absolute;
+	inset: var(--ins, 0);
+	pointer-events: none;
+	--k: calc(var(--a) * 6px + var(--b) * (50% - 6px));
+	--c: linear-gradient(var(--fg), var(--fg));
+	background-image: var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c);
+	background-repeat: no-repeat;
+	background-position:
+		left top,
+		left top,
+		right top,
+		right top,
+		right bottom,
+		right bottom,
+		left bottom,
+		left bottom;
+	background-size:
+		var(--k) 1px,
+		1px var(--k),
+		var(--k) 1px,
+		1px var(--k),
+		var(--k) 1px,
+		1px var(--k),
+		var(--k) 1px,
+		1px var(--k);
+	transition:
+		--b var(--t) var(--ease),
+		--a var(--t-fast) var(--ease) 180ms;
+}
+:is(.framed:hover, .framed:focus-visible, .edge:hover, .edge:focus-visible) > .framed::after,
+.framed:is(a, button):is(:hover, :focus-visible)::after {
+	--a: 1;
+	--b: 1;
+	transition:
+		--a var(--t-fast) var(--ease),
+		--b var(--t) var(--ease) 120ms;
+}
+/* pressed: the closed frame turns into a hatched line */
+.framed:is(a, button):active::after,
+.edge:active > .framed::after {
+	-webkit-mask: repeating-linear-gradient(45deg, #000 0 3px, transparent 3px 5px);
+	mask: repeating-linear-gradient(45deg, #000 0 3px, transparent 3px 5px);
+}
+.framed:focus-visible,
+.edge:focus-visible {
+	outline-color: transparent;
 }
 button {
 	font: inherit;
@@ -161,41 +238,6 @@ button {
 }
 .edge-label {
 	padding: 4px 8px;
-	border: 1px solid transparent;
-	outline: 1px solid transparent;
-	outline-offset: 0;
-	transition:
-		border-color var(--t) var(--ease),
-		outline-color var(--t) var(--ease),
-		outline-offset var(--t) var(--ease),
-		transform var(--t) var(--ease);
-}
-/* the label leans towards the side the cube will turn to */
-.edge-up {
-	--lean: 0, -4px;
-}
-.edge-down {
-	--lean: 0, 4px;
-}
-.edge-left,
-.edge-right {
-	/* left is rotated 180°, so +x points left on screen */
-	--lean: 4px, 0;
-}
-.edge:hover .edge-label {
-	border-color: var(--fg);
-	transform: translate(var(--lean));
-}
-.edge:active .edge-label {
-	transform: translate(var(--lean)) scale(0.94);
-	transition-duration: var(--t-fast);
-}
-.edge:focus-visible {
-	outline: none;
-}
-.edge:focus-visible .edge-label {
-	outline-color: var(--fg);
-	outline-offset: 2px;
 }
 .corner {
 	position: absolute;
@@ -226,18 +268,6 @@ button {
 }
 button.corner {
 	pointer-events: auto;
-}
-.text-btn {
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 3px;
-}
-.text-btn:hover {
-	text-underline-offset: 6px;
-}
-.text-btn:active {
-	text-underline-offset: 1px;
-	transition-duration: var(--t-fast);
 }
 
 /* ---------- page content ---------- */
@@ -380,20 +410,9 @@ h4 {
 	border-bottom: var(--line);
 	text-decoration: none;
 }
-.index-n {
-	transition: transform var(--t) var(--ease);
-}
-/* an inner frame closes in on the cell, the number steps forward */
-.index a:hover {
-	outline-color: var(--fg);
-	outline-offset: -5px;
-}
-.index a:hover .index-n {
-	transform: translateX(4px);
-}
-.index a:active {
-	outline-offset: -8px;
-	transition-duration: var(--t-fast);
+/* an inner frame closes in on the cell */
+.index a {
+	--ins: 5px;
 }
 
 .grid {
@@ -518,13 +537,9 @@ small {
 	text-decoration: none;
 	letter-spacing: 0.08em;
 }
-.button:hover {
-	outline-color: var(--fg);
-	outline-offset: 4px;
-}
-.button:active {
-	outline-offset: 1px;
-	transition-duration: var(--t-fast);
+/* a second frame closes around the button from outside */
+.button {
+	--ins: -6px;
 }
 
 @media (max-width: 640px) {

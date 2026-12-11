@@ -374,7 +374,7 @@ const Cube = () => {
 										onClick={() => turnTo(dir)}
 										aria-label={`turn to ${title}`}
 									>
-										<span className="edge-label">
+										<span className="edge-label framed">
 											{dir === "right"
 												? `${title} ${ARROWS[dir]}`
 												: `${ARROWS[dir]} ${title}`}
@@ -391,7 +391,7 @@ const Cube = () => {
 								className="corner corner-bl text-btn"
 								onClick={toggleTheme}
 							>
-								invert
+								<span>invert</span>
 							</button>
 							<span className="corner corner-br hint" aria-hidden="true">
 								← ↑ → ↓
