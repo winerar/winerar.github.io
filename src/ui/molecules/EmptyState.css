@@ -1,0 +1,20 @@
+/* Hatched like an unfilled area in a mock-up; the caption sits on a clear patch. */
+.empty-state {
+	margin: 0;
+	display: grid;
+	place-items: center;
+	min-height: calc(var(--s-7) * 4);
+	border: var(--line);
+	background: repeating-linear-gradient(
+		135deg,
+		transparent 0 var(--s-2),
+		color-mix(in oklab, var(--fg) 25%, transparent) 0
+			calc(var(--s-2) + var(--lw))
+	);
+}
+.empty-state figcaption {
+	padding: var(--s-2) var(--s-3);
+	background: var(--bg);
+	font-size: var(--step--1);
+	letter-spacing: var(--track);
+}
