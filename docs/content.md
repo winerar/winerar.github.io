@@ -42,9 +42,10 @@ and `src/lib/contacts.ts` (every contact link, in order).
 1. Copy a file in `experience/` or `projects/` and fill it in. Leave out `yearTo` for a
    current job: it reads "present" and becomes `worksFor` in the JSON-LD.
 2. Add it to the array in that folder's `index.ts`, in the right place.
-3. Check the CV: `src/cv/state.ts` `defaults()` chooses entries and highlights **by index**
-   (the first job's highlights 0–4; projects 0 and 2). When the order changes, update
-   those indexes, then run `npm run cv`, which fails if the sheet no longer fits one A4 page.
+3. Decide whether the CV prints it. Every job is printed, with only the highlights listed
+   for it in `PRINTED` in `src/cv/state.ts`. A project is printed only if it is listed
+   there. Entries are listed by the object itself, so changing the order needs no change
+   there. Run `npm run cv`: it fails if the sheet no longer fits one A4 page.
 4. `npm run build`. The pages, `llms.txt` and JSON-LD update on their own.
 
 ## llms.txt
@@ -58,7 +59,9 @@ in a comment in `robots.txt` (no standard field exists for it).
 
 - `npm run dev`, then open `/cv.html`: a builder for choosing sections, entries,
   highlights and skill groups, and for setting the font size. It shows whether the sheet
-  fits one A4 page. "save pdf" prints it. The choice is kept in localStorage.
+  fits one A4 page. "save pdf" prints it. The choice is kept in localStorage together
+  with the data it was made for; once the entries or highlights change, the builder
+  starts again from the defaults instead of ticking the wrong items.
 - `npm run cv` prints the `defaults()` selection to
   `public/Alexander-Karachevtsev-Frontend-Developer-CV.pdf` with Playwright, fails if it
   overflows the page, and sets the PDF's author, subject, keywords and creator (pdf-lib).
