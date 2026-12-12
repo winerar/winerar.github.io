@@ -21,7 +21,9 @@
 	pointer-events: none;
 	/* the ink fills the box; the mask cuts it down to the corner strokes */
 	background: var(--ink);
-	--k: calc(var(--a) * var(--s-2) + var(--b) * (50% - var(--s-2)));
+	/* closed, each half runs one line past the middle: two 50% halves of a
+	   fractional box can round apart and leave a 1px gap on dense screens */
+	--k: calc(var(--a) * var(--s-2) + var(--b) * (50% + var(--lw) - var(--s-2)));
 	--m: linear-gradient(#000, #000);
 	-webkit-mask: var(--corners);
 	mask: var(--corners);
