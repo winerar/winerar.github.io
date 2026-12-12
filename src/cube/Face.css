@@ -32,7 +32,9 @@
 	scrollbar-color: var(--fg) transparent;
 }
 @media (max-width: 640px) {
+	/* the sides leave room for what stands out of the text box and would be
+	   clipped: the timeline squares and a button's frame (--ins) */
 	.face-body {
-		padding: var(--s-2) var(--s-1) var(--s-5);
+		padding: var(--s-2) var(--s-2) var(--s-5);
 	}
 }
