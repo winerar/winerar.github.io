@@ -34,17 +34,33 @@
 		var(--m) right bottom / var(--lw) var(--k) no-repeat,
 		var(--m) left bottom / var(--k) var(--lw) no-repeat,
 		var(--m) left bottom / var(--lw) var(--k) no-repeat;
+	/* at rest the frame is not drawn at all, not merely zero-sized: some engines
+	   leave a hairline of a zero-sized mask layer. It hides once it has shrunk. */
+	visibility: hidden;
 	transition:
 		--b var(--t) var(--ease),
-		--a var(--t-fast) var(--ease) var(--t-fast);
+		--a var(--t-fast) var(--ease) var(--t-fast),
+		visibility 0s linear var(--t-slow);
 }
 .framed:is(a, button):is(:hover, :focus-visible)::after,
 :is(a, button):is(:hover, :focus-visible) > .framed::after {
 	--a: 1;
 	--b: 1;
+	visibility: visible;
 	transition:
 		--a var(--t-fast) var(--ease),
-		--b var(--t) var(--ease) var(--t-fast);
+		--b var(--t) var(--ease) var(--t-fast),
+		visibility 0s;
+}
+/* touch screens keep :hover on whatever was tapped last; there the frame
+   shows for keyboard focus only */
+@media (hover: none) {
+	.framed:is(a, button):hover:not(:focus-visible)::after,
+	:is(a, button):hover:not(:focus-visible) > .framed::after {
+		--a: 0;
+		--b: 0;
+		visibility: hidden;
+	}
 }
 .framed:is(a, button):focus-visible {
 	outline-color: transparent;
