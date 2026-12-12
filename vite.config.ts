@@ -6,7 +6,6 @@ import {
 	experience,
 	languages,
 	profile,
-	skills,
 } from "./src/constants"
 
 /** Adds the GoatCounter script when VITE_GOATCOUNTER_CODE is set (see .env). */
@@ -44,7 +43,7 @@ function jsonLd(): Plugin {
 		"@context": "https://schema.org",
 		"@type": "Person",
 		name: profile.fullName,
-		jobTitle: "Frontend Developer",
+		jobTitle: profile.specialization,
 		description: profile.summary,
 		url: contact.site + "/",
 		image: contact.site + "/og.png",
@@ -63,7 +62,7 @@ function jsonLd(): Plugin {
 			name: education[0].organization,
 			url: education[0].website,
 		},
-		knowsAbout: skills[0].items.concat(skills[1].items.slice(0, 2)),
+		knowsAbout: profile.topics,
 		knowsLanguage: languages.map(([l]) => l[0].toUpperCase() + l.slice(1)),
 		sameAs: [contact.github, contact.linkedIn, contact.telegram],
 	}

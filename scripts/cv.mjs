@@ -2,6 +2,7 @@
 // Usage: npm run cv  (needs Playwright with Chromium: npm i -D playwright && npx playwright install chromium)
 import { createRequire } from "node:module"
 import { writeFileSync } from "node:fs"
+import { PDFDocument } from "pdf-lib"
 import { createServer } from "vite"
 
 const OUT = "public/Alexander-Karachevtsev-Frontend-Developer-CV.pdf"
@@ -35,7 +36,13 @@ try {
 	const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? [])
 		.length
 	if (pages !== 1) throw new Error(`expected 1 page, got ${pages}`)
-	writeFileSync(OUT, pdf)
+	// Chromium sets only the title; the rest of the metadata is for search and file managers
+	const doc = await PDFDocument.load(pdf)
+	doc.setAuthor("Alexander Karachevtsev")
+	doc.setSubject("Frontend Developer CV: React, TypeScript")
+	doc.setKeywords(["frontend", "React", "TypeScript", "CV"])
+	doc.setCreator("winerar.github.io")
+	writeFileSync(OUT, await doc.save())
 	console.log(
 		`${OUT}: 1 page, ${(pdf.length / 1024).toFixed(0)} KB, ${(-overflowMm).toFixed(0)}mm free`,
 	)

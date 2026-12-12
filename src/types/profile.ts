@@ -8,4 +8,6 @@ export type Profile = {
 	location: string
 	country: string
 	summary: string
+	/** What I know, as search engines read it (schema.org knowsAbout). */
+	topics: Array<string>
 }

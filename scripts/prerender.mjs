@@ -4,7 +4,7 @@
 // 2. inlines the stylesheet: one request less before the first paint;
 // 3. cuts the latin font down to the characters the site uses, and preloads it;
 // 4. squeezes the whitespace out of <head>;
-// 5. writes llms.txt, the content as Markdown for language models.
+// 5. writes llms.txt, the content as Markdown for language models, and dates the sitemap.
 import { readFile, rm, writeFile, unlink } from "node:fs/promises"
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -22,6 +22,13 @@ const { render, llms } = await import(
 )
 const app = render()
 await writeFile(`${DIST}/llms.txt`, llms())
+// the sitemap says the pages changed on the day of the build
+const today = new Date().toISOString().slice(0, 10)
+const sitemap = await readFile(`${DIST}/sitemap.xml`, "utf8")
+await writeFile(
+	`${DIST}/sitemap.xml`,
+	sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`),
+)
 let html = await readFile(`${DIST}/index.html`, "utf8")
 html = html.replace('<div id="root"></div>', `<div id="root">${app}</div>`)
 
@@ -68,7 +75,9 @@ html = html.replace(/<head>[\s\S]*<\/head>/, (head) =>
 	head
 		.replace(/<!--[\s\S]*?-->/g, "")
 		.replace(/>\s+</g, "><")
-		.replace(/\s{2,}/g, " "),
+		.replace(/\s{2,}/g, " ")
+		// prettier wraps the title in the source; the tab and search results should not show the spaces
+		.replace(/<title>\s*([\s\S]*?)\s*<\/title>/, "<title>$1</title>"),
 )
 
 await writeFile(`${DIST}/index.html`, html)
