@@ -12,7 +12,7 @@ Languages: Russian (native), English (B2), Spanish (A2).
 - [CV](https://winerar.github.io/Alexander-Karachevtsev-Frontend-Developer-CV.pdf): one-page PDF
 - [email](mailto:m.winerar@gmail.com): m.winerar@gmail.com
 - [telegram](https://t.me/winerar): @winerar
-- [linkedin](https://www.linkedin.com/in/alexander-karachevtsev/en/): alexander-karachevtsev
+- [linkedin](https://www.linkedin.com/in/alexander-karachevtsev/): alexander-karachevtsev
 - [github](https://github.com/winerar): winerar
 
 ## What I do
