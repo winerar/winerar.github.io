@@ -7,6 +7,9 @@ export interface ContactLink {
 	/** How it reads on the site. */
 	label: string
 	href: string
+	/** A profile of mine elsewhere: marked rel="me", so services and search
+	 * engines can tie it to this site. */
+	profile?: boolean
 }
 
 /** Every way to reach me, in the order the site and the cv list them. */
@@ -16,8 +19,14 @@ export const contactLinks: ReadonlyArray<ContactLink> = [
 		kind: "telegram",
 		label: "@" + contact.telegram.split("/").pop(),
 		href: contact.telegram,
+		profile: true,
 	},
-	{ kind: "linkedin", label: "alexander-karachevtsev", href: contact.linkedIn },
-	{ kind: "github", label: "winerar", href: contact.github },
+	{
+		kind: "linkedin",
+		label: "alexander-karachevtsev",
+		href: contact.linkedIn,
+		profile: true,
+	},
+	{ kind: "github", label: "winerar", href: contact.github, profile: true },
 	{ kind: "site", label: bareUrl(contact.site), href: contact.site },
 ]

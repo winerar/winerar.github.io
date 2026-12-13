@@ -9,7 +9,15 @@ import Page from "../ui/templates/Page"
 /** The site itself is not listed here: you are on it. */
 const rows = contactLinks
 	.filter((c) => c.kind !== "site")
-	.map((c) => [c.kind, <Link href={c.href}>{c.label}</Link>] as const)
+	.map(
+		(c) =>
+			[
+				c.kind,
+				<Link href={c.href} me={c.profile}>
+					{c.label}
+				</Link>,
+			] as const,
+	)
 
 const Contact = () => (
 	<Page title="contact">
