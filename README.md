@@ -89,3 +89,15 @@ src/
   llms.ts               llms.txt from the data
   notFound.js           the 404 page's only script (inlined into 404.html)
 ```
+
+## License
+
+The code is under the [MIT license](LICENSE).
+
+Not covered by it:
+
+- the content: the texts and data about me in `src/constants`, the CV
+  (`public/*.pdf`), the link preview `og.png` and the site mark (`favicon.svg` and the
+  icons made from it). Please don't reuse them as your own;
+- JetBrains Mono in `src/assets/fonts`: © JetBrains, under the
+  [SIL Open Font License 1.1](https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt).
